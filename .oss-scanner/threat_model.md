@@ -84,7 +84,7 @@ Lower priority:
 
 - the admin and management APIs (trusted callers; only report issues reachable without admin access, or that let an
   admin of one tenant affect another tenant in multitenancy mode);
-- `cmd/` (CLI tools run by operators), `json_schema/`, `docs/`, `deploy/`, `quickstart/`, `e2e/`.
+- `cmd/` (CLI tools run by operators), `json_schema/`, `docs/`, `deploy/`, `quickstart/`.
 
 ## How to exercise the image
 

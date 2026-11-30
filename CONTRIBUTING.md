@@ -92,7 +92,7 @@ To submit your code:
    ```
    Commit messages should follow the [Commit Message Guidelines](#commit-message-guidelines).
 6. Make sure to update, or add to any tests where appropriate. Try to run tests locally first (`go test ./...` for the
-   `backend`, see the [README](./e2e/README.md) for the `e2e`tests on how to run them).
+   `backend`).
 7. Push your feature branch up to your fork:
    ```
    git push origin <feature-branch-name>
