@@ -79,6 +79,7 @@ func (a UsernameUpdate) Execute(c flowpilot.ExecutionContext) error {
 	usernameModel := &models.Username{
 		ID:       userModel.Username.ID,
 		UserId:   userModel.ID,
+		TenantID: userModel.Username.TenantID,
 		Username: username,
 	}
 
