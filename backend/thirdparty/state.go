@@ -62,19 +62,32 @@ func GenerateState(config *config.Config, provider string, redirectTo string, op
 		option(&state)
 	}
 
-	stateJson, err := json.Marshal(state)
-
-	aes, err := aes_gcm.NewAESGCM(config.ApplicationConfig.SecretKeys)
+	encryptedState, err := EncodeState(config.ApplicationConfig, state)
 	if err != nil {
-		return nil, fmt.Errorf("could not instantiate aesgcm: %w", err)
+		return nil, err
+	}
+
+	return []byte(encryptedState), nil
+}
+
+// EncodeState encrypts the state with the application's secret keys.
+func EncodeState(config config.ApplicationConfig, state State) (string, error) {
+	stateJson, err := json.Marshal(state)
+	if err != nil {
+		return "", fmt.Errorf("could not marshal state: %w", err)
+	}
+
+	aes, err := aes_gcm.NewAESGCM(config.SecretKeys)
+	if err != nil {
+		return "", fmt.Errorf("could not instantiate aesgcm: %w", err)
 	}
 
 	encryptedState, err := aes.Encrypt(stateJson)
 	if err != nil {
-		return nil, fmt.Errorf("could not encrypt state: %w", err)
+		return "", fmt.Errorf("could not encrypt state: %w", err)
 	}
 
-	return []byte(encryptedState), nil
+	return encryptedState, nil
 }
 
 type State struct {
@@ -86,10 +99,14 @@ type State struct {
 	IsFlow       bool       `json:"is_flow"`
 	CodeVerifier string     `json:"code_verifier,omitempty"`
 	UserID       *uuid.UUID `json:"user_id,omitempty"`
+	// GivenName and FamilyName are only set for the Apple provider: Apple sends the user's name
+	// once, in the form POST to the callback, not in the ID token.
+	GivenName  string `json:"given_name,omitempty"`
+	FamilyName string `json:"family_name,omitempty"`
 }
 
 func VerifyState(config config.ApplicationConfig, state string, expectedState string) (*State, error) {
-	decodedState, err := decodeState(config, state)
+	decodedState, err := DecodeState(config, state)
 	if err != nil {
 		return nil, fmt.Errorf("could not decode state: %w", err)
 	}
@@ -98,7 +115,7 @@ func VerifyState(config config.ApplicationConfig, state string, expectedState st
 		if expectedState == "" {
 			return nil, errors.New("expected state must not be empty")
 		}
-		decodedExpectedState, err := decodeState(config, expectedState)
+		decodedExpectedState, err := DecodeState(config, expectedState)
 		if err != nil {
 			return nil, fmt.Errorf("could not decode expectedState: %w", err)
 		}
@@ -115,7 +132,8 @@ func VerifyState(config config.ApplicationConfig, state string, expectedState st
 	return decodedState, nil
 }
 
-func decodeState(config config.ApplicationConfig, state string) (*State, error) {
+// DecodeState decrypts the state. It does not verify it - see VerifyState.
+func DecodeState(config config.ApplicationConfig, state string) (*State, error) {
 	aes, err := aes_gcm.NewAESGCM(config.SecretKeys)
 	if err != nil {
 		return nil, fmt.Errorf("could not instantiate aesgcm: %w", err)

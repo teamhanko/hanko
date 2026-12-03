@@ -2,10 +2,13 @@ package thirdparty
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
+	"fmt"
 	"net/url"
 	"strconv"
 	"strings"
+	"unicode/utf8"
 
 	"github.com/lestrrat-go/jwx/v2/jwk"
 	"github.com/lestrrat-go/jwx/v2/jwt"
@@ -131,4 +134,52 @@ func (a appleProvider) GetUserData(ctx context.Context, token *oauth2.Token) (*U
 
 func (a appleProvider) ID() string {
 	return a.config.ID
+}
+
+// maxUserNameLength is the length limit of the users table's name columns.
+const maxUserNameLength = 255
+
+// appleUser is the "user" form parameter Apple sends along with the authorization code, only on
+// the first authorization of the app by a user. Its email is ignored - the email from the signed
+// ID token is used instead.
+type appleUser struct {
+	Name struct {
+		FirstName string `json:"firstName"`
+		LastName  string `json:"lastName"`
+	} `json:"name"`
+}
+
+// ParseAppleUser returns the trimmed first and last name from Apple's "user" form parameter. A
+// name longer than the users table allows is returned empty.
+func ParseAppleUser(rawUser string) (givenName string, familyName string, err error) {
+	var user appleUser
+	if err := json.Unmarshal([]byte(rawUser), &user); err != nil {
+		return "", "", fmt.Errorf("could not parse apple user: %w", err)
+	}
+
+	return limitUserName(user.Name.FirstName), limitUserName(user.Name.LastName), nil
+}
+
+// ApplyStateUserName copies the given and family name carried in the state onto userData, and
+// sets userData's name to both joined with a space.
+//
+// Apple sends the name only on the first authorization, so later sign-ins carry none: the user's
+// name columns keep it (empty profile values never overwrite them), but the identity's stored data
+// is replaced on every sign-in and therefore no longer contains it.
+func ApplyStateUserName(state *State, userData *UserData) {
+	if state.GivenName == "" && state.FamilyName == "" {
+		return
+	}
+
+	userData.Metadata.GivenName = state.GivenName
+	userData.Metadata.FamilyName = state.FamilyName
+	userData.Metadata.Name = limitUserName(state.GivenName + " " + state.FamilyName)
+}
+
+func limitUserName(name string) string {
+	name = strings.TrimSpace(name)
+	if utf8.RuneCountInString(name) > maxUserNameLength {
+		return ""
+	}
+	return name
 }
