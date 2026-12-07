@@ -1,0 +1,48 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: quickstart
+  annotations:
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
+spec:
+  ingressClassName: traefik
+  # app.hanko-kind.grocery shares its site with a tenant on another hanko-kind.grocery subdomain
+  # (same-domain setup), quickstart.hanko.test does not (cross-domain setup). hanko-kind.grocery
+  # and its subdomains must resolve to the cluster.
+  tls:
+    - hosts:
+        - app.hanko-kind.grocery
+        - quickstart.hanko.test
+        - elements.hanko.test
+      secretName: quickstart-tls
+  rules:
+    - host: app.hanko-kind.grocery
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: quickstart-same-domain
+                port:
+                  name: http
+    - host: quickstart.hanko.test
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: quickstart-cross-domain
+                port:
+                  name: http
+    - host: elements.hanko.test
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: elements
+                port:
+                  name: http

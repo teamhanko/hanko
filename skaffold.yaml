@@ -40,3 +40,31 @@ profiles:
         paths:
           - deploy/kind
           - deploy/kind/webhook-receiver
+  # Opt-in: `skaffold run -p kind-quickstart` adds two quickstart apps alongside the base kind
+  # deployment, both using Hanko Elements built from the checked-out frontend code (served at
+  # https://elements.hanko.test): https://app.hanko-kind.grocery signs in against a tenant at
+  # https://auth.hanko-kind.grocery (same-domain setup), https://quickstart.hanko.test against a
+  # tenant at https://auth-x.hanko-kind.grocery (cross-domain setup). hanko-kind.grocery and its
+  # subdomains must resolve to the cluster. Only used with `-p kind-quickstart` - a plain
+  # `skaffold run` doesn't deploy the apps.
+  - name: kind-quickstart
+    build:
+      # A profile's build section replaces the top-level one, so the Hanko image is listed again.
+      artifacts:
+        - image: ghcr.io/teamhanko/hanko
+          context: backend
+          docker:
+            dockerfile: Dockerfile
+        - image: hanko-elements
+          context: frontend
+          docker:
+            dockerfile: Dockerfile
+        - image: hanko-quickstart
+          context: quickstart
+          docker:
+            dockerfile: Dockerfile
+    deploy:
+      kustomize:
+        paths:
+          - deploy/kind
+          - deploy/kind/quickstart

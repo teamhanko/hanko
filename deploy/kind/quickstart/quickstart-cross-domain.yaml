@@ -1,0 +1,67 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: quickstart-cross-domain
+  labels:
+    app: quickstart-cross-domain
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: quickstart-cross-domain
+  template:
+    metadata:
+      labels:
+        app: quickstart-cross-domain
+    spec:
+      containers:
+        - name: quickstart
+          # Built by the "kind-quickstart" skaffold profile from quickstart/Dockerfile.
+          image: hanko-quickstart
+          imagePullPolicy: IfNotPresent
+          env:
+            # The tenant on a different domain than this app (served at
+            # https://quickstart.hanko.test). HANKO_URL_INTERNAL is not set, so the quickstart's
+            # server also validates sessions against this URL, from inside the cluster.
+            - name: HANKO_URL
+              value: https://auth-x.hanko-kind.grocery
+            - name: HANKO_ELEMENT_URL
+              value: https://elements.hanko.test/elements.js
+            # The tenant's certificate is issued by the cluster's CA, which the quickstart's server
+            # has to trust for its session validation requests.
+            - name: SSL_CERT_FILE
+              value: /etc/cluster-ca/ca.crt
+          ports:
+            - containerPort: 8080
+              name: http
+          volumeMounts:
+            - name: cluster-ca
+              mountPath: /etc/cluster-ca
+              readOnly: true
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              memory: 64Mi
+      volumes:
+        # Every certificate secret issued by the cluster's CA also contains the CA certificate.
+        - name: cluster-ca
+          secret:
+            secretName: quickstart-tls
+            items:
+              - key: ca.crt
+                path: ca.crt
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: quickstart-cross-domain
+spec:
+  selector:
+    app: quickstart-cross-domain
+  ports:
+    - port: 80
+      targetPort: http
+      protocol: TCP
+      name: http

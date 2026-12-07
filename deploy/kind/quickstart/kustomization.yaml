@@ -1,0 +1,8 @@
+# Opt-in addition to the base deploy/kind deployment - see the "kind-quickstart" skaffold
+# profile. Not referenced by deploy/kind/kustomization.yaml.
+namespace: hanko
+resources:
+  - elements.yaml
+  - quickstart-same-domain.yaml
+  - quickstart-cross-domain.yaml
+  - ingress.yaml

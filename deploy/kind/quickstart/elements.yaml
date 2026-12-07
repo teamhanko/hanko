@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: elements
+  labels:
+    app: elements
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: elements
+  template:
+    metadata:
+      labels:
+        app: elements
+    spec:
+      containers:
+        - name: elements
+          # Built by the "kind-quickstart" skaffold profile from frontend/Dockerfile: nginx serving
+          # elements.js and sdk.* built from the checked-out frontend code, for the quickstarts'
+          # HANKO_ELEMENT_URL.
+          image: hanko-elements
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 80
+              name: http
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              memory: 64Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: elements
+spec:
+  selector:
+    app: elements
+  ports:
+    - port: 80
+      targetPort: http
+      protocol: TCP
+      name: http
