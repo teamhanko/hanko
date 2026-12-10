@@ -1,4 +1,5 @@
 import { Translations } from "./translations";
+import { bg } from "./bg";
 import { bn } from "./bn";
 import { da } from "./da";
 import { de } from "./de";
@@ -11,6 +12,7 @@ import { pl } from "./pl";
 import { ptBR } from "./pt-BR";
 import { zh } from "./zh";
 const translations: Translations = {
+  bg,
   bn,
   da,
   de,
