@@ -119,7 +119,7 @@ func (h EmailPersistVerifiedStatus) Execute(c flowpilot.HookExecutionContext) er
 			deps.SecurityNotificationService.SendNotification(deps.Tx, services.SendSecurityNotificationParams{
 				TenantID:     deps.TenantID,
 				Cfg:          deps.Cfg.TenantConfig,
-				EmailAddress: user.Emails.GetPrimary().Address,
+				EmailAddress: user.Emails.GetPrimaryAddress(),
 				Template:     "email_create",
 				HttpContext:  deps.HttpContext,
 				BodyData: map[string]interface{}{

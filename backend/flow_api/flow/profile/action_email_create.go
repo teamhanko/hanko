@@ -56,7 +56,7 @@ func (a EmailCreate) Execute(c flowpilot.ExecutionContext) error {
 		return fmt.Errorf("could not fetch email: %w", err)
 	}
 
-	currentPrimaryEmail := userModel.Emails.GetPrimary().Address
+	currentPrimaryEmail := userModel.Emails.GetPrimaryAddress()
 
 	if existingEmailModel != nil {
 		if (existingEmailModel.UserID != nil && existingEmailModel.UserID.String() == userModel.ID.String()) || !deps.Cfg.Email.RequireVerification || deps.Cfg.Privacy.ShowAccountExistenceHints {

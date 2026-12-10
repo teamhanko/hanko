@@ -83,7 +83,7 @@ func (a EmailDelete) Execute(c flowpilot.ExecutionContext) error {
 		return c.Error(flowpilot.ErrorOperationNotPermitted)
 	}
 
-	currentPrimaryEmail := userModel.Emails.GetPrimary().Address
+	currentPrimaryEmail := userModel.Emails.GetPrimaryAddress()
 
 	emailToBeDeletedId := uuid.FromStringOrNil(c.Input().Get("email_id").String())
 	emailToBeDeletedModel := userModel.GetEmailById(emailToBeDeletedId)

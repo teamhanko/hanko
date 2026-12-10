@@ -42,8 +42,12 @@ func (a ContinueToOTPSecretCreation) Execute(c flowpilot.ExecutionContext) error
 		return c.Error(flowpilot.ErrorOperationNotPermitted)
 	}
 
-	if userModel.Emails != nil {
-		_ = c.Stash().Set(shared.StashPathEmail, userModel.Emails.GetPrimary().Address)
+	// Clear an email left in the stash by an earlier profile action (the
+	// user may have deleted it since), so it can't label the new credential.
+	if email := userModel.Emails.GetPrimaryAddress(); email != "" {
+		_ = c.Stash().Set(shared.StashPathEmail, email)
+	} else {
+		_ = c.Stash().Delete(shared.StashPathEmail)
 	}
 	_ = c.Stash().Set(shared.StashPathUsername, userModel.Username)
 
