@@ -23,7 +23,7 @@ A report must show that the vulnerability can be exploited in a running Hanko in
 
 - State the exact version or commit you tested against. Use the latest release or the current `main` branch.
 - State the configuration you used, and point out every setting that differs from the default.
-- Give step-by-step instructions to reproduce the problem: the exact HTTP requests (method, path, headers, body) and the responses you received.
+- Give step-by-step instructions to reproduce the problem. Do not include every HTTP request and response, only those relevant to the attack. Describe the other steps in a sentence, e.g. "Register user A with a password and log in." or "Start a login flow and enter the email address of user B." Leave out headers and body fields that don't matter for the problem.
 - Do not demonstrate the problem by modifying Hanko's code, mocking parts of it, or calling internal functions directly. If the problem cannot be triggered through the API or the user-facing flows, it is most likely not exploitable.
 
 ### Describe the attacker
