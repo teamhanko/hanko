@@ -53,7 +53,9 @@ func (a ContinueToSecurityKeyCreation) Execute(c flowpilot.ExecutionContext) err
 	}
 
 	_ = c.Stash().Set(shared.StashPathUserID, userModel.ID)
-	_ = c.Stash().Set(shared.StashPathEmail, userModel.Emails.GetPrimary().Address)
+	if email := userModel.Emails.GetPrimaryAddress(); email != "" {
+		_ = c.Stash().Set(shared.StashPathEmail, email)
+	}
 	_ = c.Stash().Set(shared.StashPathUsername, userModel.Username)
 
 	return c.Continue(shared.StateMFASecurityKeyCreation, shared.StateProfileInit)

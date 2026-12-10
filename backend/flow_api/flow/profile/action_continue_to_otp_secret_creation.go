@@ -42,8 +42,8 @@ func (a ContinueToOTPSecretCreation) Execute(c flowpilot.ExecutionContext) error
 		return c.Error(flowpilot.ErrorOperationNotPermitted)
 	}
 
-	if userModel.Emails != nil {
-		_ = c.Stash().Set(shared.StashPathEmail, userModel.Emails.GetPrimary().Address)
+	if email := userModel.Emails.GetPrimaryAddress(); email != "" {
+		_ = c.Stash().Set(shared.StashPathEmail, email)
 	}
 	_ = c.Stash().Set(shared.StashPathUsername, userModel.Username)
 
