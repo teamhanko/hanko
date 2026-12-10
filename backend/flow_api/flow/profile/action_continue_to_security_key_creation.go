@@ -53,8 +53,12 @@ func (a ContinueToSecurityKeyCreation) Execute(c flowpilot.ExecutionContext) err
 	}
 
 	_ = c.Stash().Set(shared.StashPathUserID, userModel.ID)
+	// Clear an email left in the stash by an earlier profile action (the
+	// user may have deleted it since), so it can't label the new credential.
 	if email := userModel.Emails.GetPrimaryAddress(); email != "" {
 		_ = c.Stash().Set(shared.StashPathEmail, email)
+	} else {
+		_ = c.Stash().Delete(shared.StashPathEmail)
 	}
 	_ = c.Stash().Set(shared.StashPathUsername, userModel.Username)
 
