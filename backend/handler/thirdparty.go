@@ -48,7 +48,44 @@ func (h *ThirdPartyHandler) CallbackPost(c echo.Context) error {
 	if err != nil {
 		return h.redirectError(c, thirdparty.ErrorServer("could not get form parameters"), tenant.Config.ThirdParty.ErrorRedirectURL)
 	}
+
+	// Apple sends the user's name only once, as "user" form parameter. It is carried over in the
+	// encrypted state instead of being forwarded readable in the redirect URL.
+	if rawUser := q.Get("user"); rawUser != "" {
+		q.Del("user")
+
+		newState, err := h.addAppleUserNameToState(q.Get("state"), rawUser)
+		if err != nil {
+			zeroLogger.Warn().Err(err).Msg("could not add the apple user name to the third party state")
+		} else if newState != "" {
+			q.Set("state", newState)
+		}
+	}
+
 	return c.Redirect(http.StatusSeeOther, fmt.Sprintf("/thirdparty/callback?%s", q.Encode()))
+}
+
+// addAppleUserNameToState returns the state with the name from Apple's "user" form parameter added,
+// or an empty string if the state does not belong to the Apple provider.
+func (h *ThirdPartyHandler) addAppleUserNameToState(rawState string, rawUser string) (string, error) {
+	state, err := thirdparty.DecodeState(h.appConfig, rawState)
+	if err != nil {
+		return "", err
+	}
+
+	if state.Provider != "apple" {
+		return "", nil
+	}
+
+	givenName, familyName, err := thirdparty.ParseAppleUser(rawUser)
+	if err != nil {
+		return "", err
+	}
+
+	state.GivenName = givenName
+	state.FamilyName = familyName
+
+	return thirdparty.EncodeState(h.appConfig, *state)
 }
 
 func (h *ThirdPartyHandler) Callback(c echo.Context) error {
@@ -124,6 +161,10 @@ func (h *ThirdPartyHandler) Callback(c echo.Context) error {
 		userData, terr := provider.GetUserData(c.Request().Context(), oAuthToken)
 		if terr != nil {
 			return thirdparty.ErrorInvalidRequest("could not retrieve user data from provider").WithCause(terr)
+		}
+
+		if provider.ID() == "apple" {
+			thirdparty.ApplyStateUserName(state, userData)
 		}
 
 		linkingResult, terr := thirdparty.LinkAccount(tx, &tenant.Config, h.persister, userData, provider.ID(), false, nil, state.UserID, tenant.ID)

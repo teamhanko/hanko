@@ -4,10 +4,13 @@ import (
 	"fmt"
 	"net/http"
 	"net/http/httptest"
+	"net/url"
+	"strings"
 	"testing"
 
 	"github.com/gofrs/uuid"
 	"github.com/h2non/gock"
+	"github.com/labstack/echo/v4"
 	"github.com/teamhanko/hanko/backend/v3/config"
 	"github.com/teamhanko/hanko/backend/v3/thirdparty"
 	"github.com/teamhanko/hanko/backend/v3/utils"
@@ -442,6 +445,131 @@ func (s *thirdPartySuite) TestThirdPartyHandler_Callback_SignIn_Apple_WithBoolea
 		logs, lerr := s.Storage.GetAuditLogPersister().List(0, 0, nil, nil, []string{"thirdparty_signin_succeeded"}, user.GetPublicID().String(), email.Address, "", "", uuid.FromStringOrNil(config.DefaultTenantID))
 		s.NoError(lerr)
 		s.Len(logs, 1)
+	}
+}
+
+// TestThirdPartyHandler_CallbackPost_UserParameter checks that the "user" form parameter is never
+// forwarded in the redirect URL, and that only a valid Apple user value changes the state.
+func (s *thirdPartySuite) TestThirdPartyHandler_CallbackPost_UserParameter() {
+	tests := []struct {
+		name                string
+		provider            string
+		rawUser             string
+		expectStateModified bool
+	}{
+		{
+			name:                "moves the name into the state for apple",
+			provider:            "apple",
+			rawUser:             `{"name":{"firstName":"Jane","lastName":"Doe"},"email":"jane@example.com"}`,
+			expectStateModified: true,
+		},
+		{
+			name:     "keeps the state unchanged for a provider other than apple",
+			provider: "google",
+			rawUser:  `{"name":{"firstName":"Jane","lastName":"Doe"},"email":"jane@example.com"}`,
+		},
+		{
+			name:     "keeps the state unchanged for a malformed user value",
+			provider: "apple",
+			rawUser:  `{"name":`,
+		},
+	}
+
+	for _, tt := range tests {
+		s.Run(tt.name, func() {
+			cfg := s.setUpConfig([]string{tt.provider}, []string{"https://example.com"})
+
+			state, err := thirdparty.GenerateState(cfg, tt.provider, "https://example.com")
+			s.Require().NoError(err)
+
+			form := url.Values{"code": {"abcde"}, "state": {string(state)}, "user": {tt.rawUser}}
+			req := httptest.NewRequest(http.MethodPost, "/thirdparty/callback", strings.NewReader(form.Encode()))
+			req.Header.Set(echo.HeaderContentType, echo.MIMEApplicationForm)
+
+			c, rec := s.setUpContext(req, cfg.TenantConfig)
+			handler := s.setUpHandler(cfg)
+
+			s.Require().NoError(handler.CallbackPost(c))
+			s.Equal(http.StatusSeeOther, rec.Code)
+
+			location, err := url.Parse(rec.Header().Get("Location"))
+			s.Require().NoError(err)
+
+			s.False(location.Query().Has("user"))
+			s.Equal("abcde", location.Query().Get("code"))
+
+			forwardedState, err := thirdparty.DecodeState(cfg.ApplicationConfig, location.Query().Get("state"))
+			s.Require().NoError(err)
+
+			if tt.expectStateModified {
+				s.Equal("Jane", forwardedState.GivenName)
+				s.Equal("Doe", forwardedState.FamilyName)
+			} else {
+				s.Equal(string(state), location.Query().Get("state"))
+			}
+		})
+	}
+}
+
+// TestThirdPartyHandler_Callback_SignUp_Apple_StoresNameFromUserParameter checks that the name
+// Apple sends in the form POST ends up on the user created by the following callback.
+func (s *thirdPartySuite) TestThirdPartyHandler_Callback_SignUp_Apple_StoresNameFromUserParameter() {
+	defer gock.Off()
+	if testing.Short() {
+		s.T().Skip("skipping test in short mode.")
+	}
+
+	fakeIdToken := s.setUpAppleIdToken("apple_abcde", "fakeClientID", "test-apple-signup@example.com", true, false)
+	gock.New(thirdparty.AppleTokenEndpoint).
+		Post("/").
+		Reply(200).
+		JSON(map[string]string{"access_token": "fakeAccessToken", "id_token": fakeIdToken})
+
+	fakeJwkSet := s.setUpFakeJwkSet()
+	gock.New(thirdparty.AppleKeysEndpoint).
+		Get("/").
+		Reply(200).
+		JSON(fakeJwkSet)
+
+	cfg := s.setUpConfig([]string{"apple"}, []string{"https://example.com"})
+	handler := s.setUpHandler(cfg)
+
+	state, err := thirdparty.GenerateState(cfg, "apple", "https://example.com")
+	s.Require().NoError(err)
+
+	form := url.Values{
+		"code":  {"abcde"},
+		"state": {string(state)},
+		"user":  {`{"name":{"firstName":"Jane","lastName":"Doe"},"email":"test-apple-signup@example.com"}`},
+	}
+	postReq := httptest.NewRequest(http.MethodPost, "/thirdparty/callback", strings.NewReader(form.Encode()))
+	postReq.Header.Set(echo.HeaderContentType, echo.MIMEApplicationForm)
+	postCtx, postRec := s.setUpContext(postReq, cfg.TenantConfig)
+	s.Require().NoError(handler.CallbackPost(postCtx))
+
+	// The state cookie still holds the original state: the re-encrypted state keeps its nonce.
+	getReq := httptest.NewRequest(http.MethodGet, postRec.Header().Get("Location"), nil)
+	getReq.AddCookie(&http.Cookie{
+		Name:  utils.HankoThirdpartyStateCookie,
+		Value: string(state),
+	})
+	getCtx, getRec := s.setUpContext(getReq, cfg.TenantConfig)
+
+	if s.NoError(handler.Callback(getCtx)) {
+		s.Equal(http.StatusTemporaryRedirect, getRec.Code)
+		s.assertLocationHeaderHasToken(getRec)
+
+		email, err := s.Storage.GetEmailPersister().FindByAddress("test-apple-signup@example.com", uuid.FromStringOrNil(config.DefaultTenantID))
+		s.Require().NoError(err)
+		s.Require().NotNil(email)
+
+		user, err := s.Storage.GetUserPersister().Get(*email.UserID, uuid.FromStringOrNil(config.DefaultTenantID))
+		s.Require().NoError(err)
+		s.Require().NotNil(user)
+
+		s.Equal("Jane", user.GivenName.String)
+		s.Equal("Doe", user.FamilyName.String)
+		s.Equal("Jane Doe", user.Name.String)
 	}
 }
 

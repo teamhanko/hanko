@@ -5,6 +5,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/gofrs/uuid"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"github.com/teamhanko/hanko/backend/v3/config"
@@ -130,4 +131,34 @@ func TestThirdParty_VerifyState_Error(t *testing.T) {
 			assert.True(t, strings.Contains(err.Error(), testData.expectedError))
 		})
 	}
+}
+
+// TestThirdParty_EncodeDecodeState checks that decoding an encoded state returns every field
+// unchanged, so a state can be re-encrypted without affecting its nonce or expiry.
+func TestThirdParty_EncodeDecodeState(t *testing.T) {
+	cfg := config.ApplicationConfig{
+		SecretKeys: []string{"thirty-two-byte-long-test-secret"},
+	}
+	userID := uuid.Must(uuid.NewV4())
+	now := time.Now().UTC().Truncate(time.Second)
+	state := State{
+		Provider:     "apple",
+		RedirectTo:   "https://example.com",
+		IssuedAt:     now,
+		ExpiresAt:    now.Add(5 * time.Minute),
+		Nonce:        "test-nonce",
+		IsFlow:       true,
+		CodeVerifier: "test-code-verifier",
+		UserID:       &userID,
+		GivenName:    "Jane",
+		FamilyName:   "Doe",
+	}
+
+	encoded, err := EncodeState(cfg, state)
+	require.NoError(t, err)
+
+	decoded, err := DecodeState(cfg, encoded)
+	require.NoError(t, err)
+
+	assert.Equal(t, state, *decoded)
 }

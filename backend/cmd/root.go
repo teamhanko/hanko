@@ -15,6 +15,7 @@ import (
 	"github.com/teamhanko/hanko/backend/v3/cmd/schema"
 	"github.com/teamhanko/hanko/backend/v3/cmd/serve"
 	"github.com/teamhanko/hanko/backend/v3/cmd/siwa"
+	"github.com/teamhanko/hanko/backend/v3/cmd/tenant"
 	"github.com/teamhanko/hanko/backend/v3/cmd/user"
 	"github.com/teamhanko/hanko/backend/v3/cmd/version"
 	"log"
@@ -37,6 +38,7 @@ func NewRootCmd() *cobra.Command {
 	cleanup.RegisterCommands(cmd)
 	saml.RegisterCommands(cmd)
 	hankoConfig.RegisterCommands(cmd)
+	tenant.RegisterCommands(cmd)
 
 	return cmd
 }
