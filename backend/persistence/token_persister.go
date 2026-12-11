@@ -37,11 +37,15 @@ func (t tokenPersister) Create(token models.Token) error {
 	return nil
 }
 
+// GetByValue locks the token until the surrounding transaction ends, so it must be called inside one and returns
+// an error otherwise.
 func (t tokenPersister) GetByValue(value string, tenantID uuid.UUID) (*models.Token, error) {
+	if t.db.TX == nil {
+		return nil, errors.New("GetByValue must be called inside a transaction")
+	}
+
 	token := models.Token{}
-	query := t.db.Where("value = ?", value)
-	query = query.Where("tenant_id = ?", tenantID)
-	err := query.First(&token)
+	err := t.db.RawQuery("SELECT * FROM tokens WHERE value = ? AND tenant_id = ? FOR UPDATE", value, tenantID).First(&token)
 	if err != nil && errors.Is(err, sql.ErrNoRows) {
 		return nil, nil
 	}
