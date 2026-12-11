@@ -48,6 +48,41 @@ func TestMinimalConfigValidates(t *testing.T) {
 	}
 }
 
+func TestDefaultConfigHasNoSecretKeys(t *testing.T) {
+	cfg := DefaultConfig()
+	assert.Empty(t, cfg.SecretKeys)
+	assert.Empty(t, cfg.Secrets.Keys)
+}
+
+func TestDeprecatedSecretKeysAreUsed(t *testing.T) {
+	configPath := writeTestConfig(t, `
+database:
+  url: postgres://postgres:123456@127.0.0.1:5432/dummy
+secrets:
+  keys:
+    - my-own-secret-key-1234
+`)
+	cfg, err := Load(&configPath)
+	require.NoError(t, err)
+	assert.Equal(t, []string{"my-own-secret-key-1234"}, cfg.SecretKeys)
+}
+
+func TestConfigWithoutSecretKeysFails(t *testing.T) {
+	configPath := writeTestConfig(t, `
+database:
+  url: postgres://postgres:123456@127.0.0.1:5432/dummy
+`)
+	_, err := Load(&configPath)
+	assert.ErrorContains(t, err, "at least one key must be defined")
+}
+
+func writeTestConfig(t *testing.T, content string) string {
+	t.Helper()
+	path := t.TempDir() + "/config.yaml"
+	require.NoError(t, os.WriteFile(path, []byte(content), 0600))
+	return path
+}
+
 func TestRateLimiterConfig(t *testing.T) {
 	configPath := "./minimal-config.yaml"
 	cfg, err := Load(&configPath)
@@ -149,6 +184,7 @@ func TestParseSecurityNotificationsConfig(t *testing.T) {
 
 func TestParseDefaultSecurityNotificationsConfig(t *testing.T) {
 	cfg := DefaultConfig()
+	cfg.SecretKeys = []string{"abcdefghijklmnop"}
 	if err := cfg.Validate(); err != nil {
 		t.Error(err)
 	}

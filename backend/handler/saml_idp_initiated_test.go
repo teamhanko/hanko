@@ -179,6 +179,7 @@ func (s *samlIdPInitiatedSuite) setUpHandler(tenantID uuid.UUID, idp *samlTestId
 	s.Require().NoError(err)
 
 	appConfig := config.DefaultConfig().ApplicationConfig
+	appConfig.SecretKeys = test.DefaultConfig.SecretKeys
 
 	return NewSamlHandler(appConfig, auditlog.NewLogger(s.Storage, appConfig.AuditLog),
 		saml.NewSamlProviderService(s.Storage))
