@@ -1231,6 +1231,79 @@ func (s *thirdPartySuite) TestThirdPartyHandler_Callback_Link_ExistingAccountNoI
 	}
 }
 
+func (s *thirdPartySuite) TestThirdPartyHandler_Callback_ConnectFromProfile_CustomProviderWithoutEmail() {
+	defer gock.Off()
+	if testing.Short() {
+		s.T().Skip("skipping test in short mode.")
+	}
+
+	err := s.LoadFixtures("../test/fixtures/thirdparty")
+	s.NoError(err)
+
+	gock.New("https://eid.test.example").
+		Post("/oauth2/token").
+		Reply(200).
+		JSON(map[string]string{"access_token": "fakeAccessToken", "token_type": "Bearer"})
+
+	// Like eID brokers (e.g. Criipto), the provider does not send an email or email_verified claim at all.
+	gock.New("https://eid.test.example").
+		Get("/oauth2/userinfo").
+		Reply(200).
+		JSON(map[string]string{"sub": "eid_1234", "name": "Test User"})
+
+	cfg := s.setUpConfig([]string{}, []string{"https://example.com"})
+	s.True(cfg.Email.RequireVerification)
+	cfg.ThirdParty.CustomProviders = config.CustomThirdPartyProviders{
+		"eid": config.CustomThirdPartyProvider{
+			ID:                    "custom_eid",
+			DisplayName:           "eID",
+			Enabled:               true,
+			AllowLinking:          true,
+			ClientID:              "fakeClientID",
+			Secret:                "fakeClientSecret",
+			Issuer:                "https://eid.test.example",
+			AuthorizationEndpoint: "https://eid.test.example/oauth2/authorize",
+			TokenEndpoint:         "https://eid.test.example/oauth2/token",
+			UserinfoEndpoint:      "https://eid.test.example/oauth2/userinfo",
+			Scopes:                []string{"openid"},
+		},
+	}
+
+	// The logged-in user (test-no-identity@example.com) connects the provider from their profile.
+	userID := uuid.FromStringOrNil("43fb7e88-4d5d-4b2b-9335-391e78d7e472")
+	state, err := thirdparty.GenerateState(cfg, "custom_eid", "https://example.com", thirdparty.GenerateStateForFlowAPI(true), thirdparty.GenerateStateWithUserID(userID))
+	s.NoError(err)
+
+	req := httptest.NewRequest(http.MethodGet, fmt.Sprintf("/thirdparty/callback?code=abcde&state=%s", state), nil)
+	req.AddCookie(&http.Cookie{
+		Name:  utils.HankoThirdpartyStateCookie,
+		Value: string(state),
+	})
+
+	c, rec := s.setUpContext(req, cfg.TenantConfig)
+	handler := s.setUpHandler(cfg)
+
+	// The account comes from the session, not from an email match, so the missing email must not be rejected
+	// as unverified.
+	if s.NoError(handler.Callback(c)) {
+		s.Equal(http.StatusTemporaryRedirect, rec.Code)
+
+		s.assertLocationHeaderHasToken(rec)
+		s.assertStateCookieRemoved(rec)
+
+		// The identity stays unlinked until the profile flow's ExchangeToken attaches it to the session user.
+		identity, err := s.Storage.GetIdentityPersister().Get("eid_1234", "custom_eid", uuid.FromStringOrNil(config.DefaultTenantID))
+		s.NoError(err)
+		s.Require().NotNil(identity)
+		s.Nil(identity.UserID)
+		s.Nil(identity.EmailID)
+
+		logs, lerr := s.Storage.GetAuditLogPersister().List(0, 0, nil, nil, []string{"thirdparty_linking_succeeded"}, userID.String(), "", "", "", uuid.FromStringOrNil(config.DefaultTenantID))
+		s.NoError(lerr)
+		s.Len(logs, 1)
+	}
+}
+
 func (s *thirdPartySuite) TestThirdPartyHandler_Callback_SignUp_WithUnverifiedProviderEmail() {
 	defer gock.Off()
 	if testing.Short() {
