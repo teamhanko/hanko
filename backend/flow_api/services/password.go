@@ -32,10 +32,14 @@ type Password interface {
 	RecoverPassword(tx *pop.Connection, userId uuid.UUID, newPassword string, tenantID uuid.UUID) error
 	CreatePassword(tx *pop.Connection, userId uuid.UUID, newPassword string, tenantID uuid.UUID) error
 	UpdatePassword(tx *pop.Connection, passwordCredentialModel *models.PasswordCredential, newPassword string) error
+	// CompareDummyPassword is meant to make failed logins without a stored password take as long as failed logins
+	// with a wrong password. How that is achieved depends on the implementation.
+	CompareDummyPassword(password string)
 }
 
 type password struct {
 	persister persistence.Persister
+	dummyHash []byte
 }
 
 var fbscryptStringRegexp = regexp.MustCompile(`^\$fbscrypt\$v=(?P<v>[0-9]+),n=(?P<n>[0-9]+),r=(?P<r>[0-9]+),p=(?P<p>[0-9]+)(?:,ss=(?P<ss>[^,]+))?(?:,sk=(?P<sk>[^$]+))?\$(?P<salt>[^$]+)\$(?P<hash>.+)$`)
@@ -44,6 +48,7 @@ const (
 	FirebaseScryptPrefix = "$fbscrypt"
 	FirebaseScryptKeyLen = 32
 	MaxPasswordLength    = 72 // The maximum password length supported by bcrypt
+	PasswordBcryptCost   = 12 // The bcrypt cost used to hash passwords
 )
 
 type FirebaseScryptParameters struct {
@@ -58,8 +63,10 @@ type FirebaseScryptParameters struct {
 }
 
 func NewPasswordService(persister persistence.Persister) Password {
+	dummyHash, _ := bcrypt.GenerateFromPassword([]byte("dummy"), PasswordBcryptCost)
 	return &password{
 		persister,
+		dummyHash,
 	}
 }
 
@@ -70,6 +77,7 @@ func (s password) VerifyPassword(tx *pop.Connection, userId uuid.UUID, password 
 	}
 
 	if user == nil {
+		s.CompareDummyPassword(password)
 		return ErrorPasswordInvalid
 	}
 
@@ -79,6 +87,7 @@ func (s password) VerifyPassword(tx *pop.Connection, userId uuid.UUID, password 
 	}
 
 	if pw == nil {
+		s.CompareDummyPassword(password)
 		return ErrorPasswordInvalid
 	}
 
@@ -87,6 +96,12 @@ func (s password) VerifyPassword(tx *pop.Connection, userId uuid.UUID, password 
 	}
 
 	return nil
+}
+
+// CompareDummyPassword compares the password against a bcrypt hash generated at startup with PasswordBcryptCost, the
+// same cost used to hash real passwords, so the comparison costs as much as checking a real password.
+func (s password) CompareDummyPassword(password string) {
+	_ = bcrypt.CompareHashAndPassword(s.dummyHash, []byte(password))
 }
 
 func (s password) CompareHashAndPassword(hash, password string) error {
@@ -271,7 +286,7 @@ func (s password) RecoverPassword(tx *pop.Connection, userId uuid.UUID, newPassw
 }
 
 func (s password) CreatePassword(tx *pop.Connection, userId uuid.UUID, newPassword string, tenantID uuid.UUID) error {
-	hashedPassword, err := bcrypt.GenerateFromPassword([]byte(newPassword), 12)
+	hashedPassword, err := bcrypt.GenerateFromPassword([]byte(newPassword), PasswordBcryptCost)
 	if err != nil {
 		return ErrorPasswordInvalid
 	}
@@ -287,7 +302,7 @@ func (s password) CreatePassword(tx *pop.Connection, userId uuid.UUID, newPasswo
 }
 
 func (s password) UpdatePassword(tx *pop.Connection, passwordCredentialModel *models.PasswordCredential, newPassword string) error {
-	hashedPassword, err := bcrypt.GenerateFromPassword([]byte(newPassword), 12)
+	hashedPassword, err := bcrypt.GenerateFromPassword([]byte(newPassword), PasswordBcryptCost)
 	if err != nil {
 		return ErrorPasswordInvalid
 	}

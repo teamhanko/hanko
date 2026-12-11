@@ -67,6 +67,7 @@ func (a PasswordLogin) Execute(c flowpilot.ExecutionContext) error {
 		}
 
 		if emailModel == nil {
+			deps.PasswordService.CompareDummyPassword(c.Input().Get("password").String())
 			return a.wrongCredentialsError(c)
 		}
 

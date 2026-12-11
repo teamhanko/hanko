@@ -49,7 +49,7 @@ func (a RegisterPassword) Execute(c flowpilot.ExecutionContext) error {
 		return c.Error(flowpilot.ErrorFormDataInvalid)
 	}
 
-	hashedPassword, err := bcrypt.GenerateFromPassword(newPasswordBytes, 12)
+	hashedPassword, err := bcrypt.GenerateFromPassword(newPasswordBytes, services.PasswordBcryptCost)
 	if err != nil {
 		if errors.Is(err, bcrypt.ErrPasswordTooLong) {
 			c.Input().SetError("new_password", flowpilot.ErrorValueTooLong)
