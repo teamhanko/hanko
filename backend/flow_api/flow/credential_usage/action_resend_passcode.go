@@ -108,5 +108,10 @@ func (a ReSendPasscode) Execute(c flowpilot.ExecutionContext) error {
 		return fmt.Errorf("failed to set passcode_id to stash: %w", err)
 	}
 
+	err = c.Stash().Set(shared.StashPathPasscodeEmail, c.Stash().Get(shared.StashPathEmail).String())
+	if err != nil {
+		return fmt.Errorf("failed to set passcode_email to stash: %w", err)
+	}
+
 	return c.Continue(c.GetCurrentState())
 }

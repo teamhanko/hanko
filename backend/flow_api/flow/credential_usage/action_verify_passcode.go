@@ -40,7 +40,18 @@ func (a VerifyPasscode) Execute(c flowpilot.ExecutionContext) error {
 	}
 
 	passcodeID := uuid.FromStringOrNil(c.Stash().Get(shared.StashPathPasscodeID).String())
-	err := deps.PasscodeService.VerifyPasscodeCode(deps.Tx, passcodeID, c.Input().Get("code").String(), deps.TenantID)
+
+	var err error
+	if c.Stash().Get(shared.StashPathPasscodeEmail).String() != c.Stash().Get(shared.StashPathEmail).String() {
+		// The passcode was sent to a different email address than the one being
+		// verified. It is rejected through the invalid-passcode handling to get the
+		// same response and audit-log entry; the code itself is not checked and this
+		// does not count towards the try count.
+		err = services.ErrorPasscodeInvalid
+	} else {
+		err = deps.PasscodeService.VerifyPasscodeCode(deps.Tx, passcodeID, c.Input().Get("code").String(), deps.TenantID)
+	}
+
 	if err != nil {
 		if errors.Is(err, services.ErrorPasscodeInvalid) ||
 			errors.Is(err, services.ErrorPasscodeNotFound) ||
@@ -89,12 +100,12 @@ func (a VerifyPasscode) Execute(c flowpilot.ExecutionContext) error {
 		return fmt.Errorf("failed to verify passcode: %w", err)
 	}
 
-	err = c.Stash().Delete("passcode_id")
+	err = c.Stash().Delete(shared.StashPathPasscodeID)
 	if err != nil {
 		return fmt.Errorf("failed to delete passcode_id from stash: %w", err)
 	}
 
-	err = c.Stash().Delete("passcode_email")
+	err = c.Stash().Delete(shared.StashPathPasscodeEmail)
 	if err != nil {
 		return fmt.Errorf("failed to delete passcode_email from stash: %w", err)
 	}
