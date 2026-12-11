@@ -60,7 +60,11 @@ func LinkAccount(tx *pop.Connection, cfg *config.TenantConfig, p persistence.Per
 			// 3. Link their malicious OAuth identity to the victim's account without proving ownership of the email
 			// 4. Gain full access to the victim's account
 			// By requiring email verification at the provider, we ensure the user proves ownership before linking.
-			if !isSaml && cfg.Email.RequireVerification && !userData.Metadata.EmailVerified {
+			//
+			// When userID is set, a logged-in user is connecting the provider from their profile: the account comes
+			// from the session, not from an email match, so there is no takeover risk and the provider may not even
+			// send an email (e.g. eID brokers like Criipto).
+			if userID == nil && !isSaml && cfg.Email.RequireVerification && !userData.Metadata.EmailVerified {
 				return nil, ErrorUnverifiedProviderEmail("third party provider email must be verified")
 			}
 
