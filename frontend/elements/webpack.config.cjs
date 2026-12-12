@@ -12,6 +12,13 @@ module.exports = {
         type: "module",
       },
     },
+    ar: {
+      filename: "i18n/ar.js",
+      import: "./src/i18n/ar.ts",
+      library: {
+        type: "module",
+      },
+    },
     bg: {
       filename: "i18n/bg.js",
       import: "./src/i18n/bg.ts",
