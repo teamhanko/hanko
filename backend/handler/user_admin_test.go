@@ -416,6 +416,26 @@ func (s *userAdminSuite) TestUserHandlerAdmin_Create() {
 			body:               `{"emails": [{"address": "john.doe@example.com", "is_primary": true}]}`,
 			expectedStatusCode: http.StatusConflict,
 		},
+		{
+			name:               "success with username",
+			body:               `{"username": "test_user"}`,
+			expectedStatusCode: http.StatusOK,
+		},
+		{
+			name:               "with already existing username in another case",
+			body:               `{"username": "FooUser"}`,
+			expectedStatusCode: http.StatusConflict,
+		},
+		{
+			name:               "with invalid username",
+			body:               `{"username": "test.user"}`,
+			expectedStatusCode: http.StatusBadRequest,
+		},
+		{
+			name:               "with username containing a space",
+			body:               `{"username": "test user"}`,
+			expectedStatusCode: http.StatusBadRequest,
+		},
 	}
 
 	for _, currentTest := range tests {
@@ -443,6 +463,27 @@ func (s *userAdminSuite) TestUserHandlerAdmin_Create() {
 			s.Require().NoError(s.Storage.MigrateDown(-1))
 		})
 	}
+}
+
+func (s *userAdminSuite) TestUserHandlerAdmin_Create_LowercasesUsername() {
+	if testing.Short() {
+		s.T().Skip("skipping test in short mode.")
+	}
+
+	cfg := test.DefaultConfig
+	s.Require().NoError(cfg.PostProcess())
+	e := NewAdminRouter(&cfg, s.Storage, nil)
+
+	req := httptest.NewRequest(http.MethodPost, "/users", strings.NewReader(`{"username": " Test_User "}`))
+	req.Header.Set("Content-Type", "application/json")
+	rec := httptest.NewRecorder()
+	e.ServeHTTP(rec, req)
+	s.Require().Equal(http.StatusOK, rec.Code)
+
+	var user admin.User
+	s.Require().NoError(json.Unmarshal(rec.Body.Bytes(), &user))
+	s.Require().NotNil(user.Username)
+	s.Equal("test_user", user.Username.Username)
 }
 
 func (s *userAdminSuite) TestUserHandlerAdmin_Create_WithOrganizations() {

@@ -194,6 +194,14 @@ func (h *UserHandlerAdmin) Create(c echo.Context) error {
 		return echo.NewHTTPError(http.StatusBadRequest, "at least one of [Emails, Username] must be set")
 	}
 
+	if body.Username != nil {
+		username := strings.ToLower(strings.TrimSpace(*body.Username))
+		if !regexp.MustCompile(`^\w+$`).MatchString(username) {
+			return echo.NewHTTPError(http.StatusBadRequest, "username is invalid")
+		}
+		body.Username = &username
+	}
+
 	// The internal id is always freshly generated, regardless of what the caller
 	// supplied - body.ID (if present) sets the tenant-scoped public_id instead.
 	userInternalID, err := uuid.NewV4()
