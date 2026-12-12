@@ -1,0 +1,38 @@
+login_text:
+  description: "The sign in content of the text email."
+  other: "أدخل رمز الدخول التالي للتحقق من هويتك:"
+ttl_text:
+  description: "The length how long the passcode is valid."
+  other: "مدة صلاحية رمز الدخول بالدقائق: {{ .TTL }}."
+email_subject_login:
+  description: ""
+  other: "{{ .Code }} هو رمز الدخول الخاص بك إلى {{ .ServiceName }}"
+subject_email_verification:
+  description: ""
+  other: "استخدم الرمز {{ .Code }} للتحقق من عنوان بريدك الإلكتروني"
+subject_login:
+  description: ""
+  other: "استخدم الرمز {{ .Code }} لتسجيل الدخول إلى حسابك"
+subject_recovery:
+  description: ""
+  other: "استخدم الرمز {{ .Code }} لاستعادة حسابك"
+email_verification_text:
+  description: ""
+  other: "أدخل رمز الدخول التالي للتحقق من عنوان بريدك الإلكتروني:"
+recovery_text:
+  description: "The content of the recovery text email."
+  other: "أدخل رمز الدخول التالي في شاشة تسجيل الدخول:"
+
+subject_email_login_attempted:
+  description: "Subject for notification about a login attempt."
+  other: "عنوان البريد الإلكتروني المُدخل غير معروف"
+email_login_attempted_text:
+  description: "Notifies the recipient that either they or someone else attempted to log in to a specific service using an unrecognized email address."
+  other: "حاولت أنت أو شخص آخر تسجيل الدخول إلى {{ .ServiceName }}، لكن عنوان البريد الإلكتروني المُدخل غير معروف. يرجى إنشاء حساب أولًا."
+
+subject_email_registration_attempted:
+  description: "Subject for notification about a registration attempt."
+  other: "عنوان البريد الإلكتروني المُدخل مستخدم بالفعل"
+email_registration_attempted_text:
+  description: "Notifies the recipient that either they or someone else attempted to register for a specific service using an email address that is already in use."
+  other: "حاولت أنت أو شخص آخر تسجيل بريد إلكتروني في {{ .ServiceName }}، لكن عنوان البريد الإلكتروني المُدخل مسجّل بالفعل. يرجى محاولة تسجيل الدخول بدلًا من ذلك."

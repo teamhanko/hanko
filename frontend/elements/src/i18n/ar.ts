@@ -1,0 +1,228 @@
+import { Translation } from "./translations";
+
+export const ar: Translation = {
+  headlines: {
+    error: "حدث خطأ",
+    loginEmail: "سجّل الدخول أو أنشئ حسابًا",
+    loginEmailNoSignup: "تسجيل الدخول",
+    loginFinished: "تم تسجيل الدخول بنجاح",
+    loginPasscode: "أدخل رمز الدخول",
+    loginPassword: "أدخل كلمة المرور",
+    registerAuthenticator: "إنشاء مفتاح مرور",
+    registerConfirm: "إنشاء حساب؟",
+    registerPassword: "تعيين كلمة مرور جديدة",
+    otpSetUp: "إعداد تطبيق المصادقة",
+    profileEmails: "عناوين البريد الإلكتروني",
+    profilePassword: "كلمة المرور",
+    profilePasskeys: "مفاتيح المرور",
+    isPrimaryEmail: "عنوان البريد الإلكتروني الأساسي",
+    setPrimaryEmail: "تعيين عنوان البريد الإلكتروني الأساسي",
+    createEmail: "أدخل بريدًا إلكترونيًا جديدًا",
+    createUsername: "أدخل اسم مستخدم جديدًا",
+    emailVerified: "مُتحقَّق منه",
+    emailUnverified: "غير مُتحقَّق منه",
+    emailDelete: "حذف",
+    renamePasskey: "إعادة تسمية مفتاح المرور",
+    deletePasskey: "حذف مفتاح المرور",
+    lastUsedAt: "آخر استخدام في",
+    createdAt: "تاريخ الإنشاء",
+    connectedAccounts: "الحسابات المرتبطة",
+    deleteAccount: "حذف الحساب",
+    accountNotFound: "الحساب غير موجود",
+    signIn: "تسجيل الدخول",
+    signUp: "إنشاء حساب",
+    selectLoginMethod: "اختر طريقة تسجيل الدخول",
+    setupLoginMethod: "إعداد طريقة تسجيل الدخول",
+    lastUsed: "آخر ظهور",
+    ipAddress: "عنوان IP",
+    revokeSession: "إبطال الجلسة",
+    profileSessions: "الجلسات",
+    mfaSetUp: "إعداد المصادقة متعددة العوامل",
+    securityKeySetUp: "إضافة مفتاح أمان",
+    securityKeyLogin: "مفتاح الأمان",
+    otpLogin: "رمز المصادقة",
+    renameSecurityKey: "إعادة تسمية مفتاح الأمان",
+    deleteSecurityKey: "حذف مفتاح الأمان",
+    securityKeys: "مفاتيح الأمان",
+    authenticatorApp: "تطبيق المصادقة",
+    authenticatorAppAlreadySetUp: "تطبيق المصادقة مُعدّ",
+    authenticatorAppNotSetUp: "إعداد تطبيق المصادقة",
+    trustDevice: "الوثوق بهذا المتصفح؟",
+    deleteIdentity: "حذف الارتباط",
+  },
+  texts: {
+    enterPasscode: "أدخل رمز الدخول المرسل إلى عنوان بريدك الإلكتروني.",
+    enterPasscodeNoEmail:
+      "أدخل رمز الدخول المرسل إلى عنوان بريدك الإلكتروني الأساسي.",
+    setupPasskey:
+      "سجّل الدخول إلى حسابك بسهولة وأمان باستخدام مفتاح مرور. ملاحظة: بياناتك الحيوية مخزنة على أجهزتك فقط ولن تُشارَك مع أي أحد أبدًا.",
+    createAccount:
+      'لا يوجد حساب للعنوان "{emailAddress}". هل تريد إنشاء حساب جديد؟',
+    otpEnterVerificationCode:
+      "أدخل كلمة المرور لمرة واحدة (OTP) التي حصلت عليها من تطبيق المصادقة أدناه:",
+    otpScanQRCode:
+      "امسح رمز QR باستخدام تطبيق المصادقة (مثل Google Authenticator أو أي تطبيق TOTP آخر). ويمكنك بدلًا من ذلك إدخال المفتاح السري لكلمة المرور لمرة واحدة يدويًا في التطبيق.",
+    otpSecretKey: "المفتاح السري لكلمة المرور لمرة واحدة",
+    passwordFormatHint:
+      "يجب أن يتراوح طولها بين {minLength} و{maxLength} حرفًا.",
+    securityKeySetUp:
+      "استخدم مفتاح أمان مخصصًا عبر USB أو Bluetooth أو NFC، أو هاتفك المحمول. وصّل مفتاح الأمان أو فعّله، ثم انقر الزر أدناه واتبع التعليمات لإكمال التسجيل.",
+    setPrimaryEmail:
+      "عيّن عنوان البريد الإلكتروني هذا لاستخدامه في التواصل معك.",
+    isPrimaryEmail:
+      "سيُستخدم عنوان البريد الإلكتروني هذا للتواصل معك عند الحاجة.",
+    emailVerified: "تم التحقق من عنوان البريد الإلكتروني هذا.",
+    emailUnverified: "لم يتم التحقق من عنوان البريد الإلكتروني هذا.",
+    emailDelete:
+      "إذا حذفت عنوان البريد الإلكتروني هذا، فلن يعود بالإمكان استخدامه لتسجيل الدخول.",
+    renamePasskey: "عيّن اسمًا لمفتاح المرور.",
+    deletePasskey: "احذف مفتاح المرور هذا من حسابك.",
+    deleteAccount:
+      "هل أنت متأكد من حذف هذا الحساب؟ ستُحذف كل البيانات فورًا ولا يمكن استعادتها.",
+    noAccountExists: 'لا يوجد حساب للعنوان "{emailAddress}".',
+    selectLoginMethodForFutureLogins:
+      "اختر إحدى طرق تسجيل الدخول التالية لاستخدامها في المرات القادمة.",
+    howDoYouWantToLogin: "كيف تريد تسجيل الدخول؟",
+    mfaSetUp:
+      "احمِ حسابك بالمصادقة متعددة العوامل (MFA). تضيف المصادقة متعددة العوامل خطوة إضافية إلى عملية تسجيل الدخول، فيبقى حسابك آمنًا حتى لو تعرّضت كلمة مرورك أو حساب بريدك الإلكتروني للاختراق.",
+    securityKeyLogin:
+      "وصّل مفتاح الأمان أو فعّله، ثم انقر الزر أدناه. عندما يكون جاهزًا، استخدمه عبر USB أو NFC أو هاتفك المحمول، واتبع التعليمات لإكمال تسجيل الدخول.",
+    otpLogin:
+      "افتح تطبيق المصادقة للحصول على كلمة المرور لمرة واحدة (OTP). أدخل الرمز في الحقل أدناه لإكمال تسجيل الدخول.",
+    renameSecurityKey: "عيّن اسمًا لمفتاح الأمان.",
+    deleteSecurityKey: "احذف مفتاح الأمان هذا من حسابك.",
+    authenticatorAppAlreadySetUp:
+      "حسابك محمي بتطبيق مصادقة يولّد كلمات مرور لمرة واحدة مرتبطة بالوقت (TOTP) للمصادقة متعددة العوامل.",
+    authenticatorAppNotSetUp:
+      "أمّن حسابك بتطبيق مصادقة يولّد كلمات مرور لمرة واحدة مرتبطة بالوقت (TOTP) للمصادقة متعددة العوامل.",
+    trustDevice:
+      "إذا وثقت بهذا المتصفح، فلن تحتاج في المرة القادمة إلى إدخال كلمة المرور لمرة واحدة (OTP) أو استخدام مفتاح الأمان للمصادقة متعددة العوامل (MFA) عند تسجيل الدخول.",
+  },
+  labels: {
+    or: "أو",
+    no: "لا",
+    yes: "نعم",
+    email: "البريد الإلكتروني",
+    continue: "متابعة",
+    copied: "تم النسخ",
+    skip: "تخطٍّ",
+    save: "حفظ",
+    password: "كلمة المرور",
+    passkey: "مفتاح المرور",
+    passcode: "رمز الدخول",
+    signInPassword: "تسجيل الدخول بكلمة مرور",
+    signInPasscode: "تسجيل الدخول برمز دخول",
+    forgotYourPassword: "نسيت كلمة المرور؟",
+    back: "رجوع",
+    signInPasskey: "تسجيل الدخول بمفتاح مرور",
+    registerAuthenticator: "إنشاء مفتاح مرور",
+    signIn: "تسجيل الدخول",
+    signUp: "إنشاء حساب",
+    sendNewPasscode: "إرسال رمز جديد",
+    passwordRetryAfter: "أعد المحاولة بعد {passwordRetryAfter}",
+    passcodeResendAfter: "اطلب رمزًا جديدًا بعد {passcodeResendAfter}",
+    unverifiedEmail: "غير مُتحقَّق منه",
+    primaryEmail: "أساسي",
+    setAsPrimaryEmail: "تعيين كأساسي",
+    verify: "تحقّق",
+    delete: "حذف",
+    newEmailAddress: "عنوان بريد إلكتروني جديد",
+    newPassword: "كلمة مرور جديدة",
+    rename: "إعادة تسمية",
+    newPasskeyName: "اسم مفتاح المرور الجديد",
+    addEmail: "إضافة بريد إلكتروني",
+    createPasskey: "إنشاء مفتاح مرور",
+    webauthnUnsupported: "متصفحك لا يدعم مفاتيح المرور",
+    signInWith: "المتابعة باستخدام {provider}",
+    deleteAccount: "نعم، احذف هذا الحساب.",
+    emailOrUsername: "البريد الإلكتروني أو اسم المستخدم",
+    username: "اسم المستخدم",
+    optional: "اختياري",
+    dontHaveAnAccount: "ليس لديك حساب؟",
+    alreadyHaveAnAccount: "لديك حساب بالفعل؟",
+    changeUsername: "تغيير اسم المستخدم",
+    setUsername: "تعيين اسم المستخدم",
+    changePassword: "تغيير كلمة المرور",
+    setPassword: "تعيين كلمة المرور",
+    revoke: "إبطال",
+    currentSession: "الجلسة الحالية",
+    authenticatorApp: "تطبيق المصادقة",
+    securityKey: "مفتاح الأمان",
+    securityKeyUse: "استخدام مفتاح الأمان",
+    newSecurityKeyName: "اسم مفتاح الأمان الجديد",
+    createSecurityKey: "إضافة مفتاح أمان",
+    authenticatorAppManage: "إدارة تطبيق المصادقة",
+    authenticatorAppAdd: "إعداد",
+    configured: "مُعدّ",
+    useAnotherMethod: "استخدام طريقة أخرى",
+    lastUsed: "آخر استخدام",
+    trustDevice: "الوثوق بهذا المتصفح",
+    staySignedIn: "البقاء مسجّلًا الدخول",
+    connectAccount: "ربط الحساب",
+  },
+  errors: {
+    somethingWentWrong: "حدث خطأ تقني. يرجى المحاولة مرة أخرى لاحقًا.",
+    requestTimeout: "انتهت مهلة الطلب.",
+    invalidPassword: "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+    invalidPasscode: "رمز الدخول المُدخل غير صحيح.",
+    passcodeAttemptsReached:
+      "أُدخل رمز الدخول بشكل خاطئ مرات كثيرة جدًا. يرجى طلب رمز جديد.",
+    tooManyRequests:
+      "أُرسلت طلبات كثيرة جدًا. يرجى الانتظار قبل تكرار العملية المطلوبة.",
+    unauthorized: "انتهت صلاحية جلستك. يرجى تسجيل الدخول مرة أخرى.",
+    invalidWebauthnCredential: "لم يعد بالإمكان استخدام مفتاح المرور هذا.",
+    passcodeExpired: "انتهت صلاحية رمز الدخول. يرجى طلب رمز جديد.",
+    userVerification:
+      "يلزم التحقق من المستخدم. يرجى التأكد من أن جهاز المصادقة محمي برقم PIN أو ببيانات حيوية.",
+    emailAddressAlreadyExistsError: "عنوان البريد الإلكتروني موجود بالفعل.",
+    maxNumOfEmailAddressesReached:
+      "لا يمكن إضافة المزيد من عناوين البريد الإلكتروني.",
+    thirdPartyAccessDenied:
+      "تم رفض الوصول. ألغى المستخدم الطلب أو رفض المزوّد الوصول لأسباب أخرى.",
+    thirdPartyMultipleAccounts:
+      "تعذّر تحديد الحساب. عنوان البريد الإلكتروني مستخدم في أكثر من حساب.",
+    thirdPartyUnverifiedEmail:
+      "يلزم التحقق من البريد الإلكتروني. يرجى التحقق من عنوان البريد الإلكتروني المستخدم لدى المزوّد.",
+    signupDisabled: "تسجيل الحسابات معطّل.",
+    handlerNotFoundError:
+      "الخطوة الحالية من العملية غير مدعومة في هذا الإصدار من التطبيق. يرجى المحاولة لاحقًا أو التواصل مع الدعم إذا استمرت المشكلة.",
+  },
+  flowErrors: {
+    technical_error: "حدث خطأ تقني. يرجى المحاولة مرة أخرى لاحقًا.",
+    request_timeout: "انتهت مهلة الطلب. يرجى المحاولة مرة أخرى.",
+    flow_expired_error:
+      "انتهت صلاحية الجلسة، يرجى النقر على الزر للبدء من جديد.",
+    value_invalid_error: "القيمة المُدخلة غير صالحة.",
+    otp_code_invalid: "رمز OTP المُدخل غير صحيح.",
+    otp_code_already_used: "رمز OTP مستخدم بالفعل.",
+    passcode_invalid: "رمز الدخول المُدخل غير صحيح.",
+    passkey_invalid: "لم يعد بالإمكان استخدام مفتاح المرور هذا.",
+    passcode_max_attempts_reached:
+      "أُدخل رمز الدخول بشكل خاطئ مرات كثيرة جدًا. يرجى طلب رمز جديد.",
+    rate_limit_exceeded:
+      "أُرسلت طلبات كثيرة جدًا. يرجى الانتظار قبل تكرار العملية المطلوبة.",
+    unknown_username_error: "اسم المستخدم غير معروف.",
+    unknown_email_error: "عنوان البريد الإلكتروني غير معروف.",
+    username_already_exists: "اسم المستخدم مأخوذ بالفعل.",
+    invalid_username_error:
+      "يجب أن يحتوي اسم المستخدم على أحرف وأرقام وشرطات سفلية فقط.",
+    email_already_exists: "البريد الإلكتروني مأخوذ بالفعل.",
+    not_found: "المورد المطلوب غير موجود.",
+    operation_not_permitted_error: "العملية غير مسموح بها.",
+    flow_discontinuity_error:
+      "لا يمكن متابعة العملية بسبب إعدادات المستخدم أو إعدادات المزوّد.",
+    form_data_invalid_error: "بيانات النموذج المُرسلة تحتوي على أخطاء.",
+    unauthorized: "انتهت صلاحية جلستك. يرجى تسجيل الدخول مرة أخرى.",
+    value_missing_error: "القيمة مفقودة.",
+    value_too_long_error: "القيمة طويلة جدًا.",
+    value_too_short_error: "القيمة قصيرة جدًا.",
+    webauthn_credential_invalid_mfa_only:
+      "لا يمكن استخدام بيانات الاعتماد هذه إلا كمفتاح أمان للعامل الثاني.",
+    webauthn_credential_already_exists:
+      "انتهت مهلة الطلب أو أُلغي أو أن الجهاز مسجّل بالفعل. يرجى المحاولة مرة أخرى أو استخدام جهاز آخر.",
+    platform_authenticator_required:
+      "حسابك مضبوط لاستخدام أدوات مصادقة المنصة، لكن جهازك أو متصفحك الحالي لا يدعم هذه الميزة. يرجى المحاولة مرة أخرى بجهاز أو متصفح متوافق.",
+    third_party_access_denied:
+      "تم رفض الوصول. ألغى المستخدم الطلب أو رفض المزوّد الوصول لأسباب أخرى.",
+  },
+};
