@@ -1,0 +1,38 @@
+login_text:
+  description: "The sign in content of the text email."
+  other: "本人確認のため、次のパスコードを入力してください:"
+ttl_text:
+  description: "The length how long the passcode is valid."
+  other: "このパスコードの有効期限は {{ .TTL }} 分です。"
+email_subject_login:
+  description: ""
+  other: "{{ .Code }} は {{ .ServiceName }} のパスコードです"
+subject_email_verification:
+  description: ""
+  other: "メールアドレスの確認用パスコード: {{ .Code }}"
+subject_login:
+  description: ""
+  other: "アカウントへのログイン用パスコード: {{ .Code }}"
+subject_recovery:
+  description: ""
+  other: "アカウントの復旧用パスコード: {{ .Code }}"
+email_verification_text:
+  description: ""
+  other: "メールアドレスを確認するため、次のパスコードを入力してください:"
+recovery_text:
+  description: "The content of the recovery text email."
+  other: "ログイン画面で次のパスコードを入力してください:"
+
+subject_email_login_attempted:
+  description: "Subject for notification about a login attempt."
+  other: "入力されたメールアドレスは登録されていません"
+email_login_attempted_text:
+  description: "Notifies the recipient that either they or someone else attempted to log in to a specific service using an unrecognized email address."
+  other: "ご本人または第三者が {{ .ServiceName }} にログインしようとしましたが、入力されたメールアドレスは登録されていません。先にアカウントを作成してください。"
+
+subject_email_registration_attempted:
+  description: "Subject for notification about a registration attempt."
+  other: "入力されたメールアドレスはすでに使われています"
+email_registration_attempted_text:
+  description: "Notifies the recipient that either they or someone else attempted to register for a specific service using an email address that is already in use."
+  other: "ご本人または第三者が {{ .ServiceName }} にメールアドレスを登録しようとしましたが、入力されたメールアドレスはすでに登録されています。代わりにログインをお試しください。"

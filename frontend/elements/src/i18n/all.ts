@@ -6,6 +6,7 @@ import { de } from "./de";
 import { en } from "./en";
 import { fr } from "./fr";
 import { it } from "./it";
+import { ja } from "./ja";
 import { ko } from "./ko";
 import { nl } from "./nl";
 import { pl } from "./pl";
@@ -19,6 +20,7 @@ const translations: Translations = {
   en,
   fr,
   it,
+  ja,
   ko,
   nl,
   pl,
