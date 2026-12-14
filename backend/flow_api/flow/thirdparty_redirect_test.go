@@ -86,6 +86,7 @@ func runThirdPartyAction(t *testing.T, action flowpilot.Action, redirectTo strin
 	t.Helper()
 
 	cfg := config.DefaultConfig()
+	cfg.SecretKeys = []string{"test-secret-key-0123456789"}
 	cfg.ThirdParty.RedirectURL = "https://hanko.example.com/thirdparty/callback"
 	cfg.ThirdParty.ErrorRedirectURL = "https://allowed.example.com/error"
 	cfg.ThirdParty.AllowedRedirectURLS = []string{"https://allowed.example.com/**"}
