@@ -37,7 +37,7 @@ State plainly:
 ### Show the impact, don't extrapolate it
 
 - Describe the impact you demonstrated. Do not chain hypothetical steps ("this could lead to ..., which could allow ...") unless you demonstrated each of them.
-- If you include a severity or CVSS score, explain how you arrived at each metric. Do not rate a problem higher than what you demonstrated.
+- If you include a CVSS score, give exactly one, as a complete CVSS 3.1 or 4.0 vector string, not both. Explain how you arrived at each metric. Several scores or a score without its vector can't be checked and only slow down triage. Do not rate a problem higher than what you demonstrated.
 
 ### Reference the code precisely
 
