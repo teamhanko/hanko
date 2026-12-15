@@ -48,6 +48,8 @@ State plainly:
 
 Name things the way Hanko names them: use the names of endpoints, configuration keys, flows, and other concepts as they appear in Hanko's code, API, and documentation. Do not make up your own names or labels for them. If you need to refer to something Hanko has no name for, describe it plainly instead of inventing a term. Every unfamiliar term in a report is something we have to translate back before we can evaluate it.
 
+This also applies to established terms from standards such as OAuth, OpenID Connect, SAML, WebAuthn, or CVSS: use them as the standard defines them, and don't add your own labels or variants on top. For example, don't present a "defensible" and an "aggressive" CVSS 3.1 score, and don't write "Subsequent-System columns" when you mean CVSS 4.0's subsequent system impact metrics (`SC`, `SI`, `SA`).
+
 The same applies to labels from your own setup, e.g. names for your test environment or IDs for your test cases. Avoid them where you can. If you use one, explain it where it first appears, and only refer to things the report has already introduced.
 
 ### Format the report properly
