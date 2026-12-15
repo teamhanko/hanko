@@ -1,3 +1,6 @@
+# LOCAL DEVELOPMENT ONLY. This setup runs Hanko on a local kind cluster and must NOT be used for any
+# production deployment: among other things, config.yaml contains a publicly known secret key, because
+# Hanko no longer ships a default one.
 resources:
   - namespace.yaml
   - deployment.yaml

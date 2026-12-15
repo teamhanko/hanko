@@ -1,3 +1,5 @@
+# LOCAL DEVELOPMENT ONLY: everything here deploys the setup in deploy/kind (or overlays of it) to a local kind
+# cluster, which must NOT be used for any production deployment (see deploy/kind/kustomization.yaml).
 apiVersion: skaffold/v2beta29
 kind: Config
 metadata:
