@@ -1,0 +1,28 @@
+# Debug variant of deploy/kind, used by the `kind-debug` skaffold profile. Expects the Hanko image to be
+# built from backend/Dockerfile.debug, which contains /dlv next to /hanko.
+resources:
+  - ../kind
+patches:
+  - target:
+      kind: Deployment
+      name: hanko
+    patch: |-
+      # Run migrations without Delve; under Delve the init container would never exit.
+      - op: add
+        path: /spec/template/spec/initContainers/0/command
+        value: ["/hanko"]
+      # Start Hanko right away (--continue, a flag of `exec`) instead of waiting for a debugger to attach.
+      # --only-same-user=false: connections through `kubectl port-forward` may come from a different user.
+      - op: add
+        path: /spec/template/spec/containers/0/command
+        value: ["/dlv", "--listen=:40000", "--headless=true", "--api-version=2", "--accept-multiclient", "--only-same-user=false", "exec", "--continue", "/hanko", "--"]
+      - op: add
+        path: /spec/template/spec/containers/0/ports/-
+        value:
+          containerPort: 40000
+          name: delve
+      # A process paused at a breakpoint fails its probes; without these the pod is not restarted.
+      - op: remove
+        path: /spec/template/spec/containers/0/readinessProbe
+      - op: remove
+        path: /spec/template/spec/containers/0/livenessProbe
