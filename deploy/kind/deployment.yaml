@@ -6,7 +6,7 @@ metadata:
   labels:
     app: hanko
 spec:
-  replicas: 1 # for production use at least 3
+  replicas: 1
   selector:
     matchLabels:
       app: hanko
