@@ -58,7 +58,7 @@ Reports are read as Markdown, e.g. in a GitHub security advisory. Do not paste o
 
 - Do not hard-wrap or cut off lines. Each paragraph is one line; requests, responses, logs, and code are complete.
 - Put code, HTTP requests and responses, logs, and command output in fenced code blocks and declare their language, e.g. ` ```http `, ` ```go `, or ` ```shell `.
-- Do not attach files to a GitHub security advisory or its comments. Attached files are often not accessible to us. Put their content into the advisory or a comment as fenced code blocks instead.
+- Do not attach files to the description of a GitHub security advisory, they are not accessible to us there. Put their content into the advisory as fenced code blocks, or attach the files to a comment on the advisory instead.
 - Escape or fence anything that Markdown would otherwise render, e.g. HTML tags, `<placeholders>`, `*`, or `_`.
 - Check the preview before you submit.
 
