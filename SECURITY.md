@@ -92,3 +92,7 @@ You may use AI tools to find a vulnerability or to write up a report. You remain
 
 - Verify every claim in the report yourself, and reproduce the problem yourself as described above.
 - Before you let an AI assistant write a report, make it read this file and follow the guidelines above.
+
+We strongly discourage copying and pasting output from AI tools into a report. Such reports are long, repeat themselves, and contain claims nobody checked, which only slows down triage. Write the report yourself, or edit the output until it follows the guidelines above.
+
+If you report to get credited, keep in mind that reports that are hard to triage get credited later, or not at all. We may close a report if triaging it takes too much effort, and if several reports describe the same problem, we may credit the one that is easier to triage.
