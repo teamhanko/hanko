@@ -1,0 +1,48 @@
+password_update_text:
+  description: ""
+  other: "{{ .ServiceName }} のアカウントのパスワードが更新されました。"
+subject_password_update:
+  description: ""
+  other: "パスワードが更新されました"
+
+primary_email_update_text:
+  description: ""
+  other: "{{ .ServiceName }} のアカウントのメインのメールアドレスが、{{ .OldEmailAddress }} から {{ .NewEmailAddress }} に更新されました。"
+subject_primary_email_update:
+  description: ""
+  other: "メインのメールアドレスが更新されました"
+
+email_create_text:
+  description: ""
+  other: "{{ .ServiceName }} のアカウントにメールアドレス {{ .NewEmailAddress }} が追加されました。"
+subject_email_create:
+  description: ""
+  other: "新しいメールアドレスが追加されました"
+
+email_delete_text:
+  description: ""
+  other: "{{ .ServiceName }} のアカウントからメールアドレス {{ .DeletedEmailAddress }} が削除されました。"
+subject_email_delete:
+  description: ""
+  other: "メールアドレスが削除されました"
+
+passkey_create_text:
+  description: ""
+  other: "{{ .ServiceName }} のアカウントに新しいパスキーが追加されました。"
+subject_passkey_create:
+  description: ""
+  other: "新しいパスキーが追加されました"
+
+mfa_create_text:
+  description: ""
+  other: "{{ .ServiceName }} のアカウントに、新しい多要素認証（MFA）の方法が追加されました。"
+subject_mfa_create:
+  description: ""
+  other: "新しい MFA の方法が追加されました"
+
+mfa_delete_text:
+  description: ""
+  other: "{{ .ServiceName }} のアカウントから、多要素認証（MFA）の方法が1つ削除されました。"
+subject_mfa_delete:
+  description: ""
+  other: "MFA の方法が削除されました"
