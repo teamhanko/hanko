@@ -52,6 +52,8 @@ This also applies to established terms from standards such as OAuth, OpenID Conn
 
 The same applies to labels from your own setup, e.g. names for your test environment or IDs for your test cases. Avoid them where you can. If you use one, explain it where it first appears, and only refer to things the report has already introduced.
 
+If you used a tool that isn't part of this repository, e.g. a command-line tool, a script, a library, a browser extension, a proxy, a scanner, or an online service, link to it where it first appears. Explain exactly how you used it: the commands, options, and inputs, and what its output shows, so that we can repeat what you did. If you can't explain this in the report, link to documentation that covers exactly the commands and options you used. Don't rely on us knowing the tool.
+
 ### Format the report properly
 
 Reports are read as Markdown, e.g. in a GitHub security advisory. Do not paste output from a terminal, an AI tool, or an agent without formatting it:
