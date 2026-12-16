@@ -62,6 +62,7 @@ Reports are read as Markdown, e.g. in a GitHub security advisory. Do not paste o
 - Put code, HTTP requests and responses, logs, and command output in fenced code blocks and declare their language, e.g. ` ```http `, ` ```go `, or ` ```shell `.
 - Do not attach files to the description of a GitHub security advisory, they are not accessible to us there. Put their content into the advisory as fenced code blocks, or attach the files to a comment on the advisory instead.
 - Escape or fence anything that Markdown would otherwise render, e.g. HTML tags, `<placeholders>`, `*`, or `_`.
+- Put function names, function calls, including illustrative ones that don't appear in the code, and file names in backticks, e.g. `FetchAndParse`, `http.Get(metadataURL)`, or `backend/saml/service_metadata.go`.
 - Check the preview before you submit.
 
 ### Get to the point
