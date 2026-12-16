@@ -9,7 +9,7 @@ Please report it privately. We prefer reports as GitHub security advisories: ope
 - We will keep your report confidential and will not share your personal information with any third party without your consent
 - We will keep you informed of the progress until the problem is resolved
 
-Before you submit, please read the guidelines below. Reports that don't follow them take much longer to triage. We may close a report without further investigation if we cannot reproduce the problem with the steps it gives, or if its claims don't match the code.
+Before you submit, please read the guidelines below. If a report doesn't follow these guidelines, we may ask you to revise it before we look into the problem it describes. If the problem it describes looks real to us, we may instead edit the report ourselves, up to rewriting it entirely. You are still credited as the reporter, and we will share the edited report with you. We may close a report without further investigation if we cannot reproduce the problem with the steps it gives, or if its claims don't match the code. In that case, we intend to tell you why we closed it, in a comment on the advisory or in a reply to your email. If we close your report without telling you why, ask us for the reason in a comment on the advisory or at security@hanko.io.
 
 ## Report Guidelines
 
