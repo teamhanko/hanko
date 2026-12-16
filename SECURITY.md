@@ -77,7 +77,7 @@ Write plainly and directly. Every sentence should tell us something about the pr
 - Never add a reporter line, your name, or your handle to the report. GitHub records who submitted an advisory and credits them; for email reports, we credit the sender.
 - Never add submission markers, tracking IDs, or reference numbers of your own. A GitHub security advisory already has its own ID, and we reply to email reports in the same thread.
 - Never add hidden content, e.g. HTML comments (`<!-- ... -->`) or anything else that doesn't show in the rendered report. Everything in a report must be visible to its readers.
-- A suggested fix is welcome but optional.
+- A suggested fix is welcome but optional. If you suggest one, check it against how Hanko works today. Consider both single-tenant mode and multitenancy mode (`multi_tenancy.enabled`), and state what the fix changes in each for existing configurations, deployments, API clients, and stored data, and where it could introduce breaking changes or backward compatibility issues. List its pros and cons. Do not suggest fixes you haven't checked against the code.
 
 ### Out of scope
 
