@@ -63,6 +63,7 @@ Reports are read as Markdown, e.g. in a GitHub security advisory. Do not paste o
 - Do not attach files to the description of a GitHub security advisory, they are not accessible to us there. Put their content into the advisory as fenced code blocks, or attach the files to a comment on the advisory instead.
 - Escape or fence anything that Markdown would otherwise render, e.g. HTML tags, `<placeholders>`, `*`, or `_`.
 - Put function names, function calls, including illustrative ones that don't appear in the code, and file names in backticks, e.g. `FetchAndParse`, `http.Get(metadataURL)`, or `backend/saml/service_metadata.go`.
+- In a GitHub security advisory, format every table as a Markdown table with a header row and a separator row. Do not paste tables as plain text, aligned with spaces or tabs, or as output from another tool.
 - Check the preview before you submit.
 
 ### Get to the point
