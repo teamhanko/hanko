@@ -1,0 +1,48 @@
+password_update_text:
+  description: ""
+  other: "تم تحديث كلمة المرور لحسابك في {{ .ServiceName }}."
+subject_password_update:
+  description: ""
+  other: "تم تحديث كلمة المرور"
+
+primary_email_update_text:
+  description: ""
+  other: "تم تحديث عنوان البريد الإلكتروني الأساسي لحسابك في {{ .ServiceName }} من {{ .OldEmailAddress }} إلى {{ .NewEmailAddress }}."
+subject_primary_email_update:
+  description: ""
+  other: "تم تحديث عنوان بريدك الإلكتروني الأساسي"
+
+email_create_text:
+  description: ""
+  other: "تمت إضافة عنوان البريد الإلكتروني {{ .NewEmailAddress }} إلى حسابك في {{ .ServiceName }}."
+subject_email_create:
+  description: ""
+  other: "تمت إضافة عنوان بريد إلكتروني جديد"
+
+email_delete_text:
+  description: ""
+  other: "تمت إزالة عنوان البريد الإلكتروني {{ .DeletedEmailAddress }} من حسابك في {{ .ServiceName }}."
+subject_email_delete:
+  description: ""
+  other: "تمت إزالة عنوان بريد إلكتروني"
+
+passkey_create_text:
+  description: ""
+  other: "تمت إضافة مفتاح مرور جديد إلى حسابك في {{ .ServiceName }}."
+subject_passkey_create:
+  description: ""
+  other: "تمت إضافة مفتاح مرور جديد"
+
+mfa_create_text:
+  description: ""
+  other: "تمت إضافة طريقة جديدة للمصادقة متعددة العوامل (MFA) إلى حسابك في {{ .ServiceName }} بنجاح."
+subject_mfa_create:
+  description: ""
+  other: "تمت إضافة طريقة جديدة للمصادقة متعددة العوامل"
+
+mfa_delete_text:
+  description: ""
+  other: "تمت إزالة إحدى طرق المصادقة متعددة العوامل (MFA) من حسابك في {{ .ServiceName }}."
+subject_mfa_delete:
+  description: ""
+  other: "تمت إزالة طريقة المصادقة متعددة العوامل"

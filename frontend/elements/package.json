@@ -45,6 +45,9 @@
       "i18n/bg": [
         "dist/i18n/bg.d.ts"
       ],
+      "i18n/ar": [
+        "dist/i18n/ar.d.ts"
+      ],
       "i18n/all": [
         "dist/i18n/all.d.ts"
       ]
@@ -100,6 +103,11 @@
       "types": "./dist/i18n/bg.d.ts",
       "import": "./dist/i18n/bg.js",
       "require": "./dist/i18n/bg.js"
+    },
+    "./i18n/ar": {
+      "types": "./dist/i18n/ar.d.ts",
+      "import": "./dist/i18n/ar.js",
+      "require": "./dist/i18n/ar.js"
     },
     "./i18n/all": {
       "types": "./dist/i18n/all.d.ts",

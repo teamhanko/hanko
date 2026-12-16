@@ -499,6 +499,7 @@ Markup:
 
 Translations are currently available for the following languages:
 
+- "ar" - Arabic
 - "bn" - Bengali
 - "da" - Danish
 - "de" - German
@@ -516,6 +517,7 @@ You can import them individually:
 // "https://cdn.jsdelivr.net/npm/@teamhanko/hanko-elements/dist/i18n/{en|de|all|...}.js"
 // if you're using CDN.
 
+import { ar } from "@teamhanko/hanko-elements/i18n/ar";
 import { bn } from "@teamhanko/hanko-elements/i18n/bn";
 import { da } from "@teamhanko/hanko-elements/i18n/da";
 import { de } from "@teamhanko/hanko-elements/i18n/de";
@@ -536,7 +538,7 @@ import { all } from "@teamhanko/hanko-elements/i18n/all";
 After importing, provide the translations through the `register()` function:
 
 ```typescript
-register("https://hanko.yourdomain.com", { translations: { bn, da, de, en, fr, it, nl, ptBR, zh } });
+register("https://hanko.yourdomain.com", { translations: { ar, bn, da, de, en, fr, it, nl, ptBR, zh } });
 
 // or
 
