@@ -69,6 +69,8 @@ Write plainly and directly. Every sentence should tell us something about the pr
 - Start with a summary that states what is wrong, where, and what an attacker gains.
 - Do not repeat the same point in different words, e.g. in a summary, an overview, and a conclusion.
 - Leave out general explanations of the vulnerability class, filler, and boilerplate.
+- Never add a reporter line, your name, or your handle to the report. GitHub records who submitted an advisory and credits them; for email reports, we credit the sender.
+- Never add submission markers, tracking IDs, reference numbers, or hidden comments of your own. A GitHub security advisory already has its own ID, and we reply to email reports in the same thread.
 - A suggested fix is welcome but optional.
 
 ### Out of scope
