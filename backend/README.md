@@ -460,6 +460,7 @@ and a client secret (`secret`). See the guides in the official documentation for
 
 - [Apple](https://docs.hanko.io/guides/social-sso/apple)
 - [Discord](https://docs.hanko.io/guides/social-sso/discord)
+- [Facebook](https://docs.hanko.io/guides/social-sso/facebook)
 - [GitHub](https://docs.hanko.io/guides/social-sso/github)
 - [Google](https://docs.hanko.io/guides/social-sso/google)
 - [LinkedIn](https://docs.hanko.io/guides/social-sso/linkedin)
