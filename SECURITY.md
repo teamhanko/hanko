@@ -52,7 +52,7 @@ This also applies to established terms from standards such as OAuth, OpenID Conn
 
 The same applies to labels from your own setup, e.g. names for your test environment or IDs for your test cases. Avoid them where you can. If you use one, explain it where it first appears, and only refer to things the report has already introduced.
 
-If you used a tool that isn't part of this repository, e.g. a command-line tool, a script, a library, a browser extension, a proxy, a scanner, or an online service, link to it where it first appears. Explain exactly how you used it: the commands, options, and inputs, and what its output shows, so that we can repeat what you did. If you can't explain this in the report, link to documentation that covers exactly the commands and options you used. Don't rely on us knowing the tool.
+If you used a tool that isn't part of this repository, e.g. a command-line tool, a script, a library, a browser extension, a proxy, a scanner, or an online service, show exactly what you ran so that we can repeat it: the complete command, script, or request with its inputs in a fenced code block, followed by the relevant part of its output. Common tools need no explanation, e.g. curl, standard POSIX, Linux, or Windows commands, or a browser's developer tools; don't explain what they do or what their standard options mean. Link every other tool where it first appears, including tools made for security testing, and explain what it does and what its output shows, or link to documentation that covers exactly the commands and options you used. Always explain what the command itself doesn't show, e.g. what a custom script does, a non-default setting, or a manual step in a graphical tool.
 
 ### Format the report properly
 
