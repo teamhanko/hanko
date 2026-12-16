@@ -73,6 +73,7 @@ Write plainly and directly. Every sentence should tell us something about the pr
 - Start with a summary that states what is wrong, where, and what an attacker gains.
 - Do not repeat the same point in different words, e.g. in a summary, an overview, and a conclusion.
 - Leave out general explanations of the vulnerability class, filler, and boilerplate.
+- Leave out descriptions of how you worked and assessments of your own process, e.g. "in an isolated lab audit" or "a human-reviewed, AI-assisted audit". They tell us nothing we can check. State the version and configuration you tested instead, as described above.
 - Never add a reporter line, your name, or your handle to the report. GitHub records who submitted an advisory and credits them; for email reports, we credit the sender.
 - Never add submission markers, tracking IDs, or reference numbers of your own. A GitHub security advisory already has its own ID, and we reply to email reports in the same thread.
 - Never add hidden content, e.g. HTML comments (`<!-- ... -->`) or anything else that doesn't show in the rendered report. Everything in a report must be visible to its readers.
