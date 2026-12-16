@@ -54,6 +54,13 @@ module.exports = {
         type: "module",
       },
     },
+    ja: {
+      filename: "i18n/ja.js",
+      import: "./src/i18n/ja.ts",
+      library: {
+        type: "module",
+      },
+    },
     ko: {
       filename: "i18n/ko.js",
       import: "./src/i18n/ko.ts",
