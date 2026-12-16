@@ -162,7 +162,7 @@ To apply the migrations, run:
 The Hanko backend requires an SMTP server to send out mails containing
 passcodes (e.g. for the purpose of email verification, password recovery).
 
-For local development purposes you can use, e.g., [Mailslurper](https://www.mailslurper.com/).
+For local development purposes you can use, e.g., [Mailslurper](https://github.com/mailslurper/mailslurper).
 Follow the official [installation](https://github.com/mailslurper/mailslurper/wiki/Getting-Started) instructions or
 use an (inofficial) [Docker image](https://hub.docker.com/r/marcopas/docker-mailslurper) to get it up and running:
 
@@ -206,7 +206,7 @@ you need to supply the `email_delivery.smtp.host`, `email_delivery.smtp.port` as
 
 The API uses [JSON Web Tokens](https://www.rfc-editor.org/rfc/rfc7519.html) (JWTs) for
 [authentication](https://docs.hanko.io/api-reference/public/introduction).
-JWTs are verified using [JSON Web Keys](https://www.rfc-editor.org/rfc/rfc7517) (JWK).
+JWTs are verified using [JSON Web Keys](https://www.rfc-editor.org/rfc/rfc7517.html) (JWK).
 JWKs are created internally by setting `secrets.keys` options in the
 configuration file (`backend/config/config.yaml` or your own `*.yaml` file):
 
@@ -359,7 +359,7 @@ Then run:
 > **Note** The `<PATH-TO-CONFIG-FILE>` must be an absolute path to your config file created above.
 
 `8000` is the default port for the public API. It can
-be [customized](https://github.com/teamhanko/hanko/wiki/hanko-properties-server-properties-public#address) in the
+be [customized](https://github.com/teamhanko/hanko/wiki/config-properties-server-properties-public-properties-address) in the
 configuration through the `server.public.address` option.
 
 The service is now available at `localhost:8000`.
@@ -368,7 +368,7 @@ The service is now available at `localhost:8000`.
 
 In the usage section above we only started the public API. Use the command below to start the admin API. The default
 port is `8001`, but can be
-[customized](https://github.com/teamhanko/hanko/wiki/hanko-properties-server-properties-admin) in the configuration
+[customized](https://github.com/teamhanko/hanko/wiki/config-properties-server-properties-admin-properties-address) in the configuration
 through the `server.admin.address` option.
 
 ```shell
@@ -443,7 +443,7 @@ Hanko service behind a proxy or gateway (e.g. Kong, Traefik) to provide addition
 
 ### Social connections
 
-Hanko supports OAuth-based ([authorization code flow](https://www.rfc-editor.org/rfc/rfc6749#section-1.3.1)) third
+Hanko supports OAuth-based ([authorization code flow](https://www.rfc-editor.org/rfc/rfc6749.html#section-1.3.1)) third
 party provider logins. The `third_party` configuration
 [option](https://github.com/teamhanko/hanko/wiki/config-properties-third_party) contains all relevant configuration.
 This includes options for setting up redirect URLs (in case of success or error on authentication with a provider) that
@@ -458,12 +458,13 @@ They must be explicitly `enabled` (i.e. providers are disabled default).
 All provider configurations require provider credentials in the form of a client ID (`client_id`)
 and a client secret (`secret`). See the guides in the official documentation for instructions on how to obtain these:
 
-- [Apple](https://docs.hanko.io/guides/authentication-methods/oauth/apple)
-- [Discord](https://docs.hanko.io/guides/authentication-methods/oauth/discord)
-- [GitHub](https://docs.hanko.io/guides/authentication-methods/oauth/github)
-- [Google](https://docs.hanko.io/guides/authentication-methods/oauth/google)
-- [LinkedIn](https://docs.hanko.io/guides/authentication-methods/oauth/linkedin)
-- [Microsoft](https://docs.hanko.io/guides/authentication-methods/oauth/microsoft)
+- [Apple](https://docs.hanko.io/guides/social-sso/apple)
+- [Discord](https://docs.hanko.io/guides/social-sso/discord)
+- [Facebook](https://docs.hanko.io/guides/social-sso/facebook)
+- [GitHub](https://docs.hanko.io/guides/social-sso/github)
+- [Google](https://docs.hanko.io/guides/social-sso/google)
+- [LinkedIn](https://docs.hanko.io/guides/social-sso/linkedin)
+- [Microsoft](https://docs.hanko.io/guides/social-sso/microsoft)
 
 #### Custom OAuth/OIDC providers
 
@@ -635,11 +636,11 @@ Private metadata should be used for sensitive data that should not be exposed to
 configuration, or access control details).
 
 Private metadata can be read through the Admin API only using the
-[Get metadata of a user](/api-reference/admin/user-management/get-metadata-of-a-user)
+[Get metadata of a user](https://docs.hanko.io/api-reference/admin/user-metadata-management/get-metadata-of-a-user)
 endpoint.
 
 Private metadata can be set and modified through the Admin API only by using the
-[Patch metadata of a user](https://docs.hanko.io/api-reference/admin/user-management/patch-metadata-of-a-user) endpoint.
+[Patch metadata of a user](https://docs.hanko.io/api-reference/admin/user-metadata-management/patch-metadata-of-a-user) endpoint.
 
 #### Public metadata
 
@@ -655,7 +656,7 @@ the session JWT:
     [Registration](https://docs.hanko.io/api-reference/flow/registration) flow as well
     as in the payload on the `profile_init` state in a [Profile](https://docs.hanko.io/api-reference/flow/profile) flow.
   - Public metadata is returned as part of the response of the
-    [Get a user by ID](https://docs.hanko.io/api-reference/public/user-management/get-a-user-by-id) endpoint.
+    [Get the current user](https://docs.hanko.io/api-reference/public/user-management/get-the-current-user-id) endpoint.
 - `Admin API`:
   - Public metadata is returned as part of the response of the
     [Get metadata of a user](https://docs.hanko.io/api-reference/admin/user-metadata-management/get-metadata-of-a-user)
@@ -667,7 +668,7 @@ the session JWT:
     See [Session JWT templates](#session-jwt-templates) for more details.
 
 Public metadata can be set and modified through the Admin API only by using the
-[Patch metadata of a user](https://docs.hanko.io/api-reference/admin/user-management/patch-metadata-of-a-user) endpoint.
+[Patch metadata of a user](https://docs.hanko.io/api-reference/admin/user-metadata-management/patch-metadata-of-a-user) endpoint.
 
 #### Unsafe metadata
 
@@ -683,7 +684,7 @@ the session JWT:
       [Registration](https://docs.hanko.io/api-reference/flow/registration) flow as well
       as in the payload on the `profile_init` state in a [Profile](https://docs.hanko.io/api-reference/flow/profile) flow.
     - Unsafe metadata is returned as part of the response of the
-      [Get a user by ID](https://docs.hanko.io/api-reference/public/user-management/get-a-user-by-id) endpoint.
+      [Get the current user](https://docs.hanko.io/api-reference/public/user-management/get-the-current-user-id) endpoint.
 - `Admin API`:
     - Unsafe metadata is returned as part of the response of the
       [Get metadata of a user](https://docs.hanko.io/api-reference/admin/user-metadata-management/get-metadata-of-a-user)
@@ -702,7 +703,7 @@ Unsafe metadata can be set and modified through the Public API and the Admin API
 
 - `Admin API`:
   - Unsafe metadata can be set using the
-    [Patch metadata of a user](https://docs.hanko.io/api-reference/admin/user-management/patch-metadata-of-a-user)
+    [Patch metadata of a user](https://docs.hanko.io/api-reference/admin/user-metadata-management/patch-metadata-of-a-user)
     endpoint.
 
 
@@ -942,7 +943,7 @@ In this example:
 - `scopes` is a slice combining static values and a conditional template.
 
 Notes:
-- Custom claims are added at the top level of the session token [payload](#jwt-payload).
+- Custom claims are added at the top level of the session token [payload](https://docs.hanko.io/guides/session-management#jwt-payload).
 - Claims with the following keys will be ignored because they are currently added to the JWT by default:
     - `sub`
     - `iat`
