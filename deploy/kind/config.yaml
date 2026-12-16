@@ -1,3 +1,4 @@
+# LOCAL DEVELOPMENT ONLY - must NOT be used for any production deployment (see kustomization.yaml).
 database:
   host: postgres.default
   port: 5432
@@ -18,6 +19,10 @@ log:
   log_health_and_metrics: false
 multi_tenancy:
   enabled: true
+# Local kind cluster only. Former built-in default, kept so JWKs already
+# stored in the kind database can still be decrypted.
+secret_keys:
+  - abcedfghijklmnopqrstuvwxyz
 server:
   public:
     address: ":8000"

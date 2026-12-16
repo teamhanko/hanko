@@ -1,5 +1,8 @@
 # Build the hanko binary
 FROM golang:1.26 AS builder
+
+ARG HANKO_VERSION=dev
+
 WORKDIR /workspace
 
 # Get Delve
@@ -36,8 +39,8 @@ COPY mapper mapper/
 COPY webhooks webhooks/
 
 # Build
-RUN go generate ./...
-RUN CGO_ENABLED=0 GOOS=linux GOARCH="$TARGETARCH" go build -gcflags="all=-N -l" -a -o hanko main.go
+RUN HANKO_VERSION="$HANKO_VERSION" go generate ./...
+RUN CGO_ENABLED=0 GOOS=linux GOARCH="$TARGETARCH" go build -trimpath -gcflags="all=-N -l" -a -o hanko main.go
 
 # Use distroless as minimal base image to package hanko binary
 # See https://github.com/GoogleContainerTools/distroless for details

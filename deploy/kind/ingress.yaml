@@ -21,14 +21,14 @@ spec:
         - path: /
           pathType: Prefix
           backend:
-            service: # in production, this should be routed to the proxy
+            service:
               name: hanko-public
               port:
                 name: http-public
         - path: /admin
           pathType: Prefix
           backend:
-            service: # in production, this should be routed to the proxy
+            service:
               name: hanko-admin
               port:
                 name: http-admin

@@ -1,3 +1,5 @@
+# LOCAL DEVELOPMENT ONLY: everything here deploys the setup in deploy/kind (or overlays of it) to a local kind
+# cluster, which must NOT be used for any production deployment (see deploy/kind/kustomization.yaml).
 apiVersion: skaffold/v2beta29
 kind: Config
 metadata:
@@ -68,3 +70,27 @@ profiles:
         paths:
           - deploy/kind
           - deploy/kind/quickstart
+  # Opt-in: `-p kind-debug` builds the Hanko image from backend/Dockerfile.debug (unoptimized binary, current
+  # Delve) and deploys it via deploy/kind-debug, where Delve listens on port 40000 without waiting for a client.
+  # It can be combined with the other kind profiles, but must come last, e.g. `-p kind-quickstart,kind-debug`:
+  # profiles listed after it overwrite its changes. To debug:
+  #   1. `skaffold run -p kind-debug --port-forward` deploys and keeps localhost:40000 forwarded to Delve
+  #      until Ctrl+C. Without --port-forward, forward it yourself:
+  #      `kubectl -n hanko port-forward deploy/hanko 40000:40000`
+  #   2. Attach a remote Delve client (e.g. GoLand's "Go Remote" configuration) to localhost:40000.
+  # Use `skaffold run`, not `skaffold debug`: the latter injects its own Delve, which may not support the
+  # Go version Hanko is built with.
+  - name: kind-debug
+    portForward:
+      - resourceType: deployment
+        resourceName: hanko
+        namespace: hanko
+        port: 40000
+        localPort: 40000
+    patches:
+      - op: replace
+        path: /build/artifacts/0/docker/dockerfile
+        value: Dockerfile.debug
+      - op: replace
+        path: /deploy/kustomize/paths/0
+        value: deploy/kind-debug
