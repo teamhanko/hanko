@@ -176,6 +176,7 @@ const LoginInitPage = (props: Props) => {
                   autoComplete={"username webauthn"}
                   autoCorrect={"off"}
                   flowInput={inputs.email}
+                  disabled={identifierType === null}
                   onInput={onIdentifierInput}
                   value={identifier}
                   placeholder={t("labels.email")}
@@ -187,6 +188,7 @@ const LoginInitPage = (props: Props) => {
                   autoComplete={"username webauthn"}
                   autoCorrect={"off"}
                   flowInput={inputs.username}
+                  disabled={identifierType === null}
                   onInput={onIdentifierInput}
                   value={identifier}
                   placeholder={t("labels.username")}
@@ -197,12 +199,15 @@ const LoginInitPage = (props: Props) => {
                   autoComplete={"username webauthn"}
                   autoCorrect={"off"}
                   flowInput={inputs.identifier}
+                  disabled={identifierType === null}
                   onInput={onIdentifierInput}
                   value={identifier}
                   placeholder={t("labels.emailOrUsername")}
                 />
               )}
-              <Button>{t("labels.continue")}</Button>
+              <Button disabled={identifierType === null}>
+                {t("labels.continue")}
+              </Button>
             </Form>
             <Divider hidden={!showDivider}>{t("labels.or")}</Divider>
           </>
