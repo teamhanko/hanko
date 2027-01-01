@@ -162,6 +162,11 @@ func DefaultTenantConfig() TenantConfig {
 		},
 		ThirdParty: ThirdParty{
 			Providers: ThirdPartyProviders{
+				AnyOAuth: ThirdPartyProvider{
+					DisplayName:  "AnyOAuth",
+					AllowLinking: true,
+					ID:           "anyoauth",
+				},
 				Apple: ThirdPartyProvider{
 					DisplayName:  "Apple",
 					AllowLinking: true,

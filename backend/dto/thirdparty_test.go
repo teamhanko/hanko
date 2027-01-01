@@ -83,6 +83,11 @@ func TestGetProviderDisplayName(t *testing.T) {
 		want     string
 	}{
 		{
+			name:     "built-in anyoauth",
+			identity: &models.Identity{ProviderID: "anyoauth"},
+			want:     "AnyOAuth",
+		},
+		{
 			name:     "built-in google",
 			identity: &models.Identity{ProviderID: "google"},
 			want:     "Google",

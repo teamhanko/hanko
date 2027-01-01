@@ -458,6 +458,8 @@ func (CustomThirdPartyProvider) JSONSchemaExtend(schema *jsonschema.Schema) {
 }
 
 type ThirdPartyProviders struct {
+	// `anyoauth` contains the provider configuration for AnyOAuth.
+	AnyOAuth ThirdPartyProvider `yaml:"anyoauth" json:"anyoauth" koanf:"anyoauth"`
 	// `apple` contains the provider configuration for Apple.
 	Apple ThirdPartyProvider `yaml:"apple" json:"apple" koanf:"apple"`
 	// `discord` contains the provider configuration for Discord.

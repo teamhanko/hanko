@@ -107,6 +107,8 @@ session:
   show_on_profile: true
 third_party:
   providers:
+    anyoauth:
+      enabled: false
     apple:
       enabled: false
     discord:
