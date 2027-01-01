@@ -458,6 +458,7 @@ They must be explicitly `enabled` (i.e. providers are disabled default).
 All provider configurations require provider credentials in the form of a client ID (`client_id`)
 and a client secret (`secret`). See the guides in the official documentation for instructions on how to obtain these:
 
+- [AnyOAuth](https://anyoauth.com) — use your AnyOAuth project's client ID and secret; sign-in uses the project's default upstream provider (Google, GitHub or email)
 - [Apple](https://docs.hanko.io/guides/social-sso/apple)
 - [Discord](https://docs.hanko.io/guides/social-sso/discord)
 - [Facebook](https://docs.hanko.io/guides/social-sso/facebook)

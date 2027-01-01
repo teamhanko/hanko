@@ -87,6 +87,8 @@ func getCustomThirdPartyProvider(config config.ThirdParty, id string) (OAuthProv
 
 func getThirdPartyProvider(config config.ThirdParty, id string) (OAuthProvider, error) {
 	switch id {
+	case "anyoauth":
+		return NewAnyOAuthProvider(config.Providers.AnyOAuth, config.RedirectURL)
 	case "google":
 		return NewGoogleProvider(config.Providers.Google, config.RedirectURL)
 	case "github":

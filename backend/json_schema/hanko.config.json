@@ -1922,6 +1922,10 @@
     },
     "ThirdPartyProviders": {
       "properties": {
+        "anyoauth": {
+          "$ref": "#/$defs/ThirdPartyProvider",
+          "description": "`anyoauth` contains the provider configuration for AnyOAuth."
+        },
         "apple": {
           "$ref": "#/$defs/ThirdPartyProvider",
           "description": "`apple` contains the provider configuration for Apple."
@@ -1954,6 +1958,7 @@
       "additionalProperties": false,
       "type": "object",
       "required": [
+        "anyoauth",
         "apple",
         "discord",
         "github",
